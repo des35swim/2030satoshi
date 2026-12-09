@@ -48,6 +48,13 @@ which rebuilds the key from four shares with Shamir's secret sharing.
 The curve, the block and the seed phrase in the game are toy sized or printed in public. Never use them for
 real coins. No prize is attached to this build.
 
+Code: MIT ([LICENSE](LICENSE)). Assets keep their own licences: see `assets/CREDITS.md`.
+
+## Make a mod
+
+The game is open source (MIT). Every terminal is one puzzle, and adding your own takes one function.
+[MODDING.md](MODDING.md) walks through it: write the puzzle, register it, put it on a terminal, run the tests, open a pull request.
+
 ## Run it
 
     python -m http.server 5840 --bind 127.0.0.1
