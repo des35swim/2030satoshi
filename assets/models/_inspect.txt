@@ -1,0 +1,305 @@
+Barrel_01.glb                        [0.56,0.88,0.56] O2 
+Television_01.glb                    [0.6,0.46,0.47] O2 
+barrel_03.glb                        [0.63,0.93,0.64] O2 
+cardboard_box_01.glb                 [0.39,0.34,0.52] O2 
+classic_laptop.glb                   [0.65,0.54,0.49] O2O2 
+   classic_laptop_stand 0.7x0.5x0.5 @0,0.3,0
+   classic_laptop_screen 0.4x0.4x0 @0,0.3,-0.2
+concrete_road_barrier_02.glb         [1.56,1.11,0.44] O2 
+covered_car.glb                      [1.79,1.41,4.38] O2 
+dandelion_01.glb                     [4.21,0.17,0.26] M2 
+dead_tree_trunk.glb                  [3.05,0.29,0.28] O2 
+dry_branches_medium_01.glb           [1.06,0.34,1.3] O2 
+exterior_aircon_unit.glb             [1.8,0.93,0.37] O2B2O2B2 
+   exterior_aircon_unit 0.8x0.9x0.4 @-0.5,0.1,0
+   exterior_aircon_unit_rusted 0.8x0.9x0.4 @0.5,0.1,0
+fern_02.glb                          [1.97,0.43,1.72] M2 
+fir_sapling.glb                      [2.74,1.3,0.83] O2O2 
+fire_hydrant.glb                     [0.87,0.8,0.32] O2O2 
+   fire_hydrant 0.3x0.8x0.3 @-0.3,0.4,0
+   fire_hydrant_aged 0.3x0.8x0.3 @0.3,0.4,0
+flood_lights.glb                     [4.59,1.81,2.11] O2B2 
+   flood_lights_cable_a_geo 0.4x1.4x0.8 @2,0.7,0.8
+   flood_lights_cable_b_geo 0.4x1x0.8 @2,0.5,-0.2
+   flood_lights_cable_extension_geo 0x1x0 @1.6,0.5,0
+   flood_lights_floor_double_a_bar 0.6x0.1x0.2 @-2,0,1
+   flood_lights_floor_double_a_handle_01 0.3x0.2x0.1 @-2.2,0.3,1
+   flood_lights_floor_double_a_handle_02 0.3x0.2x0 @-1.8,0.3,1
+   flood_lights_floor_double_a_light_01 0.2x0.2x0.2 @-2.2,0.2,1
+   flood_lights_floor_double_a_light_02 0.2x0.2x0.2 @-1.8,0.2,1
+   flood_lights_floor_double_a_support_01 0.2x0.2x0 @-2.2,0.1,1
+   flood_lights_floor_double_a_support_02 0.2x0.2x0 @-1.8,0.1,1
+   flood_lights_floor_double_b_bar 0.6x0.1x0.2 @-1,0,1
+   flood_lights_floor_double_b_handle 0.1x0.3x0.2 @-1,0.2,1
+   flood_lights_floor_double_b_light_01 0.3x0.2x0.2 @-1.2,0.2,1
+   flood_lights_floor_double_b_light_02 0.3x0.2x0.2 @-0.8,0.2,1
+   flood_lights_floor_double_b_support_01 0.2x0.2x0 @-1.2,0.1,1
+   flood_lights_floor_double_b_support_02 0.2x0.2x0 @-0.8,0.1,1
+   flood_lights_floor_single_a_bar 0.2x0.1x0.2 @0,0,1
+   flood_lights_floor_single_a_handle 0.3x0.2x0.1 @0,0.3,1
+   flood_lights_floor_single_a_light 0.2x0.2x0.2 @0,0.2,1
+   flood_lights_floor_single_a_support 0.2x0.2x0.1 @0,0.1,1
+   flood_lights_floor_single_b_bar 0.2x0.1x0.2 @0.5,0,1
+   flood_lights_floor_single_b_handle 0.1x0.3x0.2 @0.5,0.2,1
+   flood_lights_floor_single_b_light 0.3x0.2x0.2 @0.5,0.2,1
+   flood_lights_floor_single_b_support 0.2x0.2x0 @0.5,0.1,1
+   flood_lights_floor_single_handle_c 0.4x0.3x0.2 @1,0.2,0.9
+   flood_lights_floor_single_light_c 0.2x0.2x0.2 @1,0.2,1
+   flood_lights_plug_a 0x0.1x0 @1.5,0,1
+   flood_lights_plug_b 0x0.1x0 @1.4,0,1
+   flood_lights_plug_brick. 0x0.1x0 @1.6,0.1,1
+   flood_lights_standing_double_a_bar 0.6x0.8x0.2 @-2,1,0
+   flood_lights_standing_double_a_cable 0.4x1.5x0.9 @-2,0.8,-0.4
+   flood_lights_standing_double_a_handle_01 0.3x0.2x0 @-2.2,1.7,0
+   flood_lights_standing_double_a_handle_02 0.3x0.2x0.1 @-1.8,1.7,0
+   flood_lights_standing_double_a_light_01 0.2x0.2x0.2 @-2.2,1.6,0
+   flood_lights_standing_double_a_light_02 0.2x0.2x0.2 @-1.8,1.6,0
+   flood_lights_standing_double_a_stand 0.7x0.9x0.8 @-2.1,0.5,0
+   flood_lights_standing_double_a_support_01 0.2x0.2x0 @-2.2,1.5,0
+   flood_lights_standing_double_a_support_02 0.2x0.2x0.1 @-1.8,1.5,0
+   flood_lights_standing_double_b_bar 0.6x0.8x0.2 @-1,1,0
+   flood_lights_standing_double_b_cable 0.5x1.5x0.8 @-1.1,0.8,-0.4
+   flood_lights_standing_double_b_handle 0.1x0.3x0.2 @-1,1.6,0
+   flood_lights_standing_double_b_light_01 0.3x0.2x0.2 @-1.2,1.6,0
+   flood_lights_standing_double_b_light_02 0.3x0.2x0.2 @-0.8,1.6,0
+   flood_lights_standing_double_b_stand 0.7x0.9x0.7 @-0.9,0.5,0
+   flood_lights_standing_double_b_support_01 0.2x0.2x0 @-1.2,1.5,0
+   flood_lights_standing_double_b_support_02 0.2x0.2x0 @-0.8,1.5,0
+   flood_lights_standing_double_c_bar 0.6x0.8x0.1 @0,0.9,0
+   flood_lights_standing_double_c_cable 0.4x1.4x0.8 @0,0.7,-0.4
+   flood_lights_standing_double_c_light_01 0.3x0.2x0.2 @-0.2,1.5,0
+   flood_lights_standing_double_c_light_02 0.3x0.2x0.2 @0.2,1.5,0
+   flood_lights_standing_double_c_stand 0.8x0.9x0.7 @0,0.5,-0.1
+   flood_lights_standing_double_c_support_01 0.2x0.2x0 @-0.2,1.4,0
+   flood_lights_standing_double_c_support_02 0.2x0.2x0 @0.2,1.4,0
+   flood_lights_standing_single_bar 0.2x0.8x0.2 @1,1,0
+   flood_lights_standing_single_cable 0.4x1.5x0.8 @0.9,0.8,-0.4
+   flood_lights_standing_single_light 0.3x0.2x0.2 @1,1.6,0
+   flood_lights_standing_single_stand 0.7x0.9x0.7 @1.1,0.5,0.1
+   flood_lights_standing_single_support 0.2x0.2x0 @1,1.5,0
+   flood_lights_wall_base 0.3x0.1x0.2 @2,1.5,0.1
+   flood_lights_wall_light 0.3x0.2x0.2 @2,1.5,0.2
+grass_bermuda_01.glb                 [1.69,0.16,0.14] O2 
+   grass_bermuda_01_dead_a 0.1x0x0.1 @-0.6,0,0
+   grass_bermuda_01_dead_b 0.1x0x0.1 @-0.5,0,0
+   grass_bermuda_01_flattened_a 0x0x0.1 @-0.7,0,0
+   grass_bermuda_01_medium_a 0x0.1x0 @-0.7,0,0
+   grass_bermuda_01_medium_b 0.1x0.1x0 @0.7,0,0
+   grass_bermuda_01_medium_c 0.1x0.1x0.1 @0.1,0,0
+   grass_bermuda_01_medium_d 0.1x0.1x0 @0.8,0.1,0
+   grass_bermuda_01_medium_e 0.1x0.1x0 @0.2,0,0
+   grass_bermuda_01_medium_f 0x0.1x0 @0.2,0.1,0
+   grass_bermuda_01_seedling_a 0.1x0.2x0 @0.3,0.1,0
+   grass_bermuda_01_seedling_b 0.1x0.1x0 @0.5,0.1,0
+   grass_bermuda_01_seedling_c 0x0.1x0 @0.6,0,0
+   grass_bermuda_01_seedling_d 0.1x0.2x0.1 @0.6,0.1,0
+   grass_bermuda_01_single_a 0x0.1x0 @0.9,0.1,0
+   grass_bermuda_01_single_b 0x0.1x0 @0.9,0.1,0
+   grass_bermuda_01_small_a 0.1x0x0 @-0.4,0,0
+   grass_bermuda_01_small_b 0.1x0x0 @-0.2,0,0
+   grass_bermuda_01_small_c 0.1x0.1x0 @-0.1,0,0
+   grass_bermuda_01_small_d 0.1x0.1x0 @0,0,0
+   grass_bermuda_01_small_e 0x0.1x0 @-0.3,0,0
+   grass_bermuda_01_small_f 0x0.1x0 @-0.3,0,0
+grass_medium_02.glb                  [1.31,0.41,0.43] B2 
+   grass_medium_02_a 0.1x0.2x0.1 @0,0.1,0
+   grass_medium_02_b 0.2x0.2x0.2 @0.2,0.1,0
+   grass_medium_02_c 0.3x0.2x0.2 @0.5,0.1,0
+   grass_medium_02_d 0.3x0.3x0.4 @0.8,0.1,0
+   grass_medium_02_e 0.4x0.4x0.4 @1.1,0.2,0
+hand_truck.glb                       [0.59,1.4,0.69] O2 
+jacaranda_tree.glb                   [24.36,19.47,19.13] O2O2B2 
+korean_public_payphone_01.glb        [0.4,0.74,0.3] O2 
+metal_jerrycan_green.glb             [0.36,0.5,0.17] O2 
+metal_office_desk.glb                [2,0.79,0.95] O2 
+metal_stool_01.glb                   [0.35,0.88,0.35] O2 
+metal_trash_can.glb                  [1.78,0.91,0.55] O2O2 
+   metal_trash_can_handle_left 0.8x0.9x0.6 @0.4,0.5,0
+   metal_trash_can_rust 0.8x0.9x0.5 @-0.6,0.5,0
+modular_chainlink_fence.glb          [8.11,2.52,2.15] O2B2 
+   modular_chainlink_fence_door_latch 0.3x0x0.1 @1.4,1.1,0
+   modular_chainlink_fence_door_gate 1x1.8x0.1 @1,1,0
+   modular_chainlink_fence_corner_outer 1.1x2.5x1.1 @-3.5,1.3,-0.5
+   modular_chainlink_fence_start_01_corner_01 0.1x2.5x0.1 @2,1.3,-1
+   modular_chainlink_post_middle 0.1x2.5x0.1 @1,1.3,-1
+   modular_chainlink_fence_end_01 0.1x2.5x0.1 @0,1.3,-1
+   modular_chainlink_fence_end_02 0.1x2.5x0.1 @0,1.3,-2
+   modular_chainlink_fence_door_frame 1.9x2.5x0.1 @1,1.3,0
+   modular_chainlink_fence_bar_bracket_01 0.1x0x0.1 @-2,1.4,-2
+   modular_chainlink_fence_post_bracket_02 0.1x0x0.1 @-2,0.1,-2
+   modular_chainlink_fence_bar_bracket_02 0.1x0x0.1 @-2,1.2,-2
+   modular_chainlink_fence_post_bracket_01 0.1x0x0.1 @-2,0.3,-2
+   modular_chainlink_fence_double 1.9x2.4x0 @-1,1.2,0
+   modular_chainlink_fence 0.9x2.4x0 @-2.5,1.2,0
+   modular_chainlink_fence_post_bracket_03 0.1x0x0.1 @-2,0.5,-2
+   modular_chainlink_fence_bar_bracket_03 0.1x0x0.1 @-2,1.6,-2
+   modular_chainlink_fence_post 0.1x2.5x0.1 @-1,1.3,-1
+   modular_chainlink_fence_corner_support 1.1x0.9x0.1 @-1.5,0.6,-2
+   modular_chainlink_fence_corner_inner 1.1x2.5x1.1 @-5.5,1.3,-0.5
+   modular_chainlink_fence_start_01_corner_02 0.1x2.5x0.1 @2,1.3,-2
+modular_electricity_poles.glb        [13.12,7,1.95] O2O2 
+   bolt_large 0x0x0.2 @-1,2.1,0
+   bolt_small 0x0x0.1 @-1,2,0.1
+   cap 0.2x0.3x0 @0,5,0
+   connection_large_01 1.2x0.5x0.9 @2.7,5,0
+   connection_large_02 1.2x0.5x0.5 @2.7,4.2,0.2
+   connection_large_offset_01 1.2x0.5x0.9 @1.1,5,0
+   connection_large_offset_02 1.2x0.5x0.5 @1.1,4.2,0.2
+   connection_single_01 0.2x0.1x0.3 @0,3.8,0.1
+   connection_single_02 0.2x0.1x0.3 @0,4.1,0.1
+   connection_single_03 0.1x0.1x0.1 @0,3.4,0.1
+   connection_small_01 0.7x0.5x0.9 @4,5,0
+   connection_small_02 0.7x0.5x0.5 @4,4.2,0.2
+   fastener 1.4x3.1x0 @-0.8,1.6,0
+   fastener_bolt 0x0x0 @-1,1.9,0.1
+   fastener_connection 0.2x0x0.2 @0,3.1,0
+   fastener_loop 0x0.1x0 @-1.5,0,0
+   fastener_nut 0x0x0 @-1,1.9,-0.1
+   fuse_01 0.4x0.4x0.3 @-1,4.1,0.2
+   fuse_02 0.9x0.5x0.3 @-1,4.9,0.2
+   insulator_01 0.1x0.2x0.3 @1.4,1.8,0.3
+   insulator_02 0.1x0.3x0.3 @1.1,1.8,0.3
+   insulator_03 0.1x0.3x0.3 @0.7,1.8,0.3
+   insulator_cable_01 0x0.2x0.5 @1.5,1.8,-0.2
+   insulator_cable_02 0.1x0.3x0.5 @1.1,1.7,-0.2
+   insulator_cable_03 0.1x0.3x0.5 @0.7,1.8,-0.2
+   insulators_large 1x0.3x0.3 @2.7,1.8,0.3
+   insulators_small 0.5x0.3x0.3 @4,1.8,0.3
+   nail 0x0x0 @-1,2.2,0.1
+   nail_bent 0x0x0 @-1,2.3,0.1
+   nut 0x0x0 @-1,2.1,-0.2
+   pole 0.1x6x0.1 @5.2,3,0
+   pole_large 0.1x7x0.1 @5.7,3.5,0
+   pole_small 0.1x5x0.1 @4.7,2.5,0
+   ring_large 0.2x0x0.2 @-1,1.7,0
+   ring_small 0.1x0x0.2 @-1,1.8,0
+   support_large_01 1.2x0.4x0.3 @2.7,3.2,0
+   support_large_02 1.2x0.4x0.2 @2.7,2.4,0.1
+   support_large_offset_01 1.2x0.4x0.3 @1.1,3.2,0
+   support_large_offset_02 1.2x0.4x0.2 @1.1,2.4,0
+   support_small_01 0.7x0.4x0.3 @4,3.2,0
+   support_small_02 0.7x0.4x0.2 @4,2.4,0
+   transformer_01 0.5x0.6x0.3 @-1.2,3,0
+   transformer_02 0.2x0.3x0.2 @-1,3.7,0
+   preset_03_bolt_small_01 0.1x0x0 @-6.4,1.6,0
+   preset_03_bolt_small_02 0.1x0x0 @-6.4,2,0
+   preset_03_bolt_small_03 0.1x0x0 @-6.4,2.5,0
+   preset_03_bolt_small_04 0.1x0x0 @-6.4,2.9,0
+   preset_03_bolt_small_05 0.1x0x0 @-6.4,3.2,0
+   preset_03_bolt_small_06 0.1x0x0 @-6.4,3.4,0
+   preset_03_cap 0.2x0.3x0 @-6.5,6,0
+   preset_03_connection_large_offset_01 1.2x0.5x0.9 @-6.8,5.6,0
+   preset_03_connection_single_01 0.2x0.1x0.3 @-6.5,3.8,0.1
+   preset_03_connection_small_01_02 0.7x0.5x0.9 @-6.5,4.5,0
+   preset_03_fuse_01 0.4x0.4x0.3 @-6.5,4.4,-0.2
+   preset_03_nail_bent 0x0x0 @-6.5,1.1,0.1
+   preset_03_pole 0.1x6x0.1 @-6.5,3,0
+   preset_03_ring_large_01 0.2x0x0.2 @-6.5,0,0
+   preset_03_ring_large_02 0.2x0x0.2 @-6.5,5.2,0
+   preset_03_ring_small_01 0.1x0x0.2 @-6.5,1.7,0
+   preset_03_ring_small_02 0.1x0x0.2 @-6.5,1.8,0
+   preset_03_ring_small_03 0.1x0x0.2 @-6.5,3.6,0
+   preset_03_ring_small_04 0.1x0x0.2 @-6.5,4.7,0
+   preset_03_transformer_01 0.5x0.6x0.3 @-6.3,3.9,0
+   preset_02_cap 0.2x0.3x0 @-4.5,6,0
+   preset_02_connection_large_01 1.2x0.5x0.9 @-4.5,5.6,0
+   preset_02_connection_single_01 0.2x0.1x0.3 @-4.5,3.8,0.1
+   preset_02_connection_single_01_02 0.2x0.1x0.3 @-4.5,3.9,-0.1
+   preset_02_connection_small_01 0.7x0.5x0.9 @-4.5,4.5,0
+   preset_02_pole 0.1x6x0.1 @-4.5,3,0
+   preset_02_ring_large 0.2x0x0.2 @-4.5,0,0
+   preset_02_ring_large_02 0.2x0x0.2 @-4.5,5.2,0
+   preset_02_ring_small_01 0.1x0x0.2 @-4.5,1.7,0
+   preset_02_ring_small_02 0.1x0x0.2 @-4.5,1.8,0
+   preset_02_ring_small_03 0.1x0x0.2 @-4.5,3.7,0
+   preset_02_ring_small_04 0.1x0x0.2 @-4.5,4.2,0
+   preset_02_ring_small_05 0.1x0x0.2 @-4.5,4.7,0
+   preset_01_bolt_small_01 0.1x0x0 @-2.4,1.6,0
+   preset_01_bolt_small_02 0.1x0x0 @-2.4,2,0
+   preset_01_bolt_small_03 0.1x0x0 @-2.4,2.5,0
+   preset_01_bolt_small_04 0.1x0x0 @-2.4,2.9,0
+   preset_01_bolt_small_05 0.1x0x0 @-2.4,3.2,0
+   preset_01_bolt_small_06 0.1x0x0 @-2.4,3.5,0
+   preset_01_bolt_small_07 0.1x0x0 @-2.4,3.9,0
+   preset_01_bolt_small_08 0.1x0x0 @-2.4,4.2,0
+   preset_01_bolt_small_09 0.1x0x0 @-2.4,4.8,0
+   preset_01_cap 0.2x0.3x0 @-2.5,6,0
+   preset_01_connection_large_02 1.2x0.5x0.5 @-2.5,5.6,0.2
+   preset_01_connection_single_01 0.2x0.1x0.3 @-2.5,3.8,0.1
+   preset_01_connection_small_02 0.7x0.5x0.5 @-2.5,4.5,0.2
+   preset_01_fastener 0x3.1x1.4 @-2.5,1.6,-0.8
+   preset_01_fastener_connection 0.2x0x0.2 @-2.5,3.1,0
+   preset_01_fastener_loop 0x0.1x0 @-2.5,0,-1.5
+   preset_01_fuse_01 0.4x0.4x0.3 @-2.5,4.4,0.2
+   preset_01_fuse_02 0.9x0.5x0.3 @-2.5,5.5,0.2
+   preset_01_nail_bent 0x0x0 @-2.5,1.1,0.1
+   preset_01_pole 0.1x6x0.1 @-2.5,3,0
+   preset_01_ring_large 0.2x0x0.2 @-2.5,0,0
+   preset_01_ring_small 0.1x0x0.2 @-2.5,1.8,0
+   preset_01_ring_small_01 0.1x0x0.2 @-2.5,1.7,0
+   preset_01_ring_small_02 0.1x0x0.2 @-2.5,3.6,0
+   preset_01_ring_small_03 0.1x0x0.2 @-2.5,4.7,0
+   preset_01_transformer_01 0.5x0.6x0.3 @-2.7,3.9,0
+   preset_01_transformer_02 0.2x0.3x0.2 @-2.5,5.1,0
+modular_industrial_pipes_01.glb      [1.4,1.95,0.31] O2O2 
+   modular_industrial_pipes_01_pipe01 0.2x0.9x0.2 @0.4,-0.5,0
+   modular_industrial_pipes_01_pipe02 0.2x2x0.2 @-0.6,0,0
+   modular_industrial_pipes_01_pipe03 0.6x1.3x0.2 @-0.2,-0.3,0
+   modular_industrial_pipes_01_pipe05 0.6x0.4x0.2 @0.4,0.7,0
+   modular_industrial_pipes_01_pipe06 0.3x0.4x0.2 @0.5,0.2,0
+   modular_industrial_pipes_01_pipe07 0.4x0.4x0.2 @0,0.1,0
+   modular_industrial_pipes_01_pipe08 0.3x0.4x0.3 @-0.3,-0.7,0
+   modular_industrial_pipes_01_pipe04 0.4x0.4x0.2 @-0.2,0.7,0
+nettle_plant.glb                     [1.08,0.22,0.09] M2 
+old_military_compressor.glb          [0.55,1.18,1.66] O2B2 
+old_military_crate.glb               [1.82,0.3,0.98] O2 
+old_tyre.glb                         [0.6,0.6,0.17] O2 
+overhead_crane.glb                   [12.49,5.12,4] O2O2 
+   overhead_crane_rails 12.5x4.4x4 @0,-1,1
+   overhead_crane_winch 12.2x5.1x2.1 @0,-1.3,0.5
+pachira_aquatica_01.glb              [6.87,1.9,1] O2O2 
+   pachira_aquatica_01_bark_a 6.5x1.6x0.6 @1.1,0.8,-0.1
+   pachira_aquatica_01_leaves_a 6.9x1.7x1 @1.1,1,-0.1
+periwinkle_plant.glb                 [1.24,0.41,0.32] B2 
+plastic_crate_02.glb                 [0.51,0.25,0.41] B1 
+portable_generator.glb               [0.82,0.58,0.56] O2B2 
+power_box_01.glb                     [0.46,0.5,0.4] O2 
+propane_tank.glb                     [0.34,0.55,0.34] O1 
+quiver_tree_02.glb                   [0.87,1.47,0.88] O2 
+rock_07.glb                          [0.17,0.14,0.32] O2 
+rock_moss_set_01.glb                 [8,1.77,6.94] O2 
+   rock_moss_set_01_rock01 2.2x1.5x3.4 @-2.8,0.1,-2.1
+   rock_moss_set_01_rock02 2.6x1.3x3.2 @0.1,0.2,-2.1
+   rock_moss_set_01_rock03 2.1x1.1x2.1 @3,0.1,-2.1
+   rock_moss_set_01_rock04 2.1x1.8x2 @-2.6,0.2,1.7
+   rock_moss_set_01_rock05 1.8x1.2x3 @0.2,0,1.6
+   rock_moss_set_01_rock06 2.1x1.3x2.8 @2.7,0.1,1.5
+rollershutter_door.glb               [3.08,2.4,0.3] O2O2 
+   rollershutter_door 1.1x2.4x0.3 @0,1.2,0.1
+   rollershutter_door_graffiti 1.1x2.4x0.3 @2,1.2,0.1
+security_camera_01.glb               [0.17,0.29,0.55] O2B2 
+shrub_02.glb                         [6.05,1.7,2.29] M2 
+shrub_03.glb                         [1.37,0.4,0.15] M2 
+shrub_04.glb                         [0.58,0.22,0.15] M2 
+shrub_sorrel_01.glb                  [0.35,0.06,0.15] M2 
+steel_frame_shelves_01.glb           [10.97,21.41,5.02] O2 
+street_lamp_01.glb                   [0.7,3.87,0.39] O2B2 
+street_lamp_02.glb                   [0.39,1.67,0.81] O2B2 
+television_02.glb                    [0.4,0.41,0.35] O2 
+tool_cart.glb                        [1.27,0.96,0.75] O2 
+trashbag.glb                         [0.53,0.57,0.46] O2 
+tree_stump_01.glb                    [1.43,0.57,1.59] O2 
+utility_box_01.glb                   [0.52,1.12,0.43] O2 
+utility_box_02.glb                   [0.92,1.12,0.43] O2 
+vintage_radio_transceiver.glb        [0.57,0.43,0.41] O2O2 
+   vintage_radio_transceiver 0.3x0.1x0.3 @0,0.1,0
+   vintage_radio_transceiver_cable 0.6x0.4x0.4 @0,0.2,0.1
+vintage_spacecraft_instrument.glb    [0.41,0.27,0.2] O2B2 
+water_manhole_cover.glb              [0.69,0.07,0.69] O2 
+weed_plant_02.glb                    [2.13,0.07,0.29] M2 
+   weed_plant_02_a_LOD0 2.1x0.1x0.3 @1,0,0
+   weed_plant_02_c_LOD0 0.1x0.1x0.1 @1,0,0
+wild_rooibos_bush.glb                [2.28,0.54,0.84] B2O2 
+wooden_ladder.glb                    [0.96,1.33,0.5] O2 
+wooden_military_crate.glb            [1.24,0.46,0.52] O2 
+worn_metal_rack.glb                  [0.92,1.9,0.6] O2 

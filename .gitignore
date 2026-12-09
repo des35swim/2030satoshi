@@ -1,0 +1,13 @@
+# raw art, screenshots, publish output and local notes stay on the build machine
+assets/raw/
+qa/shots/
+deploy/
+design-refs/
+learnings/
+PLAN.md
+.netlify/
+social/*.mp4
+social/*.txt
+tools/pack_extra.cjs
+node_modules/
+*.log

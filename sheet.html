@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><title>VAULT 2030 model sheet</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{position:fixed;left:0;top:0;image-rendering:pixelated}
+.l{position:fixed;font:10px monospace;color:#fff;background:#000a;padding:1px 3px;white-space:nowrap;transform:translate(-50%,0)}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/jsm/"}}</script>
+</head><body><canvas id="c"></canvas><script type="module">
+// Contact sheet: every model piece on a grid, through the game's own renderer. For checking sizes.
+import * as THREE from 'three';
+import { PixelRenderer } from './src/pixel.js';
+import { Assets, Batcher, STATIC_MODELS, CHAR_MODELS } from './src/assets.js';
+const q = new URLSearchParams(location.search);
+const px = new PixelRenderer(document.getElementById('c'));
+px.zoom = +(q.get('zoom') || 0.6); px.applyFrustum();
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#1c2a22');
+scene.add(new THREE.HemisphereLight('#9fc0c0', '#2a3a26', 1.2));
+const sun = new THREE.DirectionalLight('#ffe2b0', 3.0); sun.position.set(40, 45, 12); scene.add(sun);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: '#4a5340' })); floor.rotation.x = -Math.PI / 2; scene.add(floor);
+const A = new Assets();
+const only = q.get('only') ? q.get('only').split(',') : STATIC_MODELS;
+await A.load([...only, ...CHAR_MODELS]);
+const B = new Batcher(A, 1000);
+const info = {}; const labels = [];
+let x = 0, z = 0, rowD = 0; const ROW = +(q.get('row') || 46);
+const mode = q.get('mode') || 'pieces';
+for (const slug of only) {
+  const names = A.pieceNames(slug);
+  const specs = (mode === 'whole' || names.length <= 1 || names.length > 30) ? [slug] : names.map((n, i) => slug + '#' + i);
+  for (const spec of specs) {
+    const p = A.piece(spec); const s = p.size;
+    if (x + s.x > ROW) { x = 0; z += rowD + 1.2; rowD = 0; }
+    B.add(spec, new THREE.Matrix4().makeTranslation(x + s.x / 2, 0, z + s.z / 2));
+    info[spec] = [+s.x.toFixed(2), +s.y.toFixed(2), +s.z.toFixed(2)];
+    labels.push([spec.replace(/^.*#/, '#') === spec ? spec : spec, new THREE.Vector3(x + s.x / 2, 0, z + s.z / 2 + 0.3), names[+spec.split('#')[1]] || '']);
+    x += s.x + 0.8; rowD = Math.max(rowD, s.z);
+  }
+}
+for (const c of CHAR_MODELS) { const ch = A.character(c); ch.root.position.set(x + 0.5, 0, z + 0.5); scene.add(ch.root); info[c] = [ch.height, ch.minY, Object.keys(ch.actions).join('/')]; labels.push([c, new THREE.Vector3(x + 0.5, 0, z + 0.9), '']); x += 1.6; }
+console.log('SHEET ' + JSON.stringify({ info, depth: z + rowD, built: B.build(scene) }));
+px.target.set(+(q.get('cx') || ROW / 2), 0, +(q.get('cz') || 8));
+px.render(scene, 0);
+if (q.get('labels') !== '0') for (const [t, v, n] of labels) { const p = px.project(v); const d = document.createElement('div'); d.className = 'l'; d.textContent = t.replace(/^[^#]*(?=#)/, '') + (n ? ' ' + n.replace(/^(modular_|flood_lights_)/, '').slice(0, 22) : ''); d.style.left = p.x + 'px'; d.style.top = p.y + 'px'; document.body.appendChild(d); }
+window.__ready = true;
+</script></body></html>

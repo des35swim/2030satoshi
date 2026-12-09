@@ -1,0 +1,1107 @@
+{
+ "Barrel_01": {
+  "size": [
+   0.56,
+   0.88,
+   0.56
+  ],
+  "min": [
+   -0.28,
+   -0.01,
+   -0.28
+  ],
+  "mats": "O2"
+ },
+ "Television_01": {
+  "size": [
+   0.6,
+   0.46,
+   0.47
+  ],
+  "min": [
+   -0.3,
+   0,
+   -0.26
+  ],
+  "mats": "O2"
+ },
+ "barrel_03": {
+  "size": [
+   0.63,
+   0.93,
+   0.64
+  ],
+  "min": [
+   -0.32,
+   0,
+   -0.32
+  ],
+  "mats": "O2"
+ },
+ "cardboard_box_01": {
+  "size": [
+   0.39,
+   0.34,
+   0.52
+  ],
+  "min": [
+   -0.19,
+   -0.01,
+   -0.23
+  ],
+  "mats": "O2"
+ },
+ "classic_laptop": {
+  "size": [
+   0.65,
+   0.54,
+   0.49
+  ],
+  "min": [
+   -0.33,
+   0,
+   -0.24
+  ],
+  "mats": "O2O2",
+  "pieces": [
+   "classic_laptop_stand 0.7x0.5x0.5 @0,0.3,0",
+   "classic_laptop_screen 0.4x0.4x0 @0,0.3,-0.2"
+  ]
+ },
+ "concrete_road_barrier_02": {
+  "size": [
+   1.56,
+   1.11,
+   0.44
+  ],
+  "min": [
+   -0.78,
+   0,
+   -0.25
+  ],
+  "mats": "O2"
+ },
+ "covered_car": {
+  "size": [
+   1.79,
+   1.41,
+   4.38
+  ],
+  "min": [
+   -0.85,
+   0,
+   -2.17
+  ],
+  "mats": "O2"
+ },
+ "dandelion_01": {
+  "size": [
+   4.21,
+   0.17,
+   0.26
+  ],
+  "min": [
+   -4.12,
+   -0.01,
+   -0.14
+  ],
+  "mats": "M2"
+ },
+ "dead_tree_trunk": {
+  "size": [
+   3.05,
+   0.29,
+   0.28
+  ],
+  "min": [
+   -1.54,
+   -0.03,
+   -0.17
+  ],
+  "mats": "O2"
+ },
+ "dry_branches_medium_01": {
+  "size": [
+   1.06,
+   0.34,
+   1.3
+  ],
+  "min": [
+   -0.55,
+   -0.02,
+   -0.69
+  ],
+  "mats": "O2"
+ },
+ "exterior_aircon_unit": {
+  "size": [
+   1.8,
+   0.93,
+   0.37
+  ],
+  "min": [
+   -0.89,
+   -0.32,
+   -0.22
+  ],
+  "mats": "O2B2O2B2",
+  "pieces": [
+   "exterior_aircon_unit 0.8x0.9x0.4 @-0.5,0.1,0",
+   "exterior_aircon_unit_rusted 0.8x0.9x0.4 @0.5,0.1,0"
+  ]
+ },
+ "fern_02": {
+  "size": [
+   1.97,
+   0.43,
+   1.72
+  ],
+  "min": [
+   -0.53,
+   -0.03,
+   -0.42
+  ],
+  "mats": "M2"
+ },
+ "fir_sapling": {
+  "size": [
+   2.74,
+   1.3,
+   0.83
+  ],
+  "min": [
+   -0.44,
+   -0.01,
+   -0.43
+  ],
+  "mats": "O2O2"
+ },
+ "fire_hydrant": {
+  "size": [
+   0.87,
+   0.8,
+   0.32
+  ],
+  "min": [
+   -0.44,
+   0,
+   -0.13
+  ],
+  "mats": "O2O2",
+  "pieces": [
+   "fire_hydrant 0.3x0.8x0.3 @-0.3,0.4,0",
+   "fire_hydrant_aged 0.3x0.8x0.3 @0.3,0.4,0"
+  ]
+ },
+ "flood_lights": {
+  "size": [
+   4.59,
+   1.81,
+   2.11
+  ],
+  "min": [
+   -2.42,
+   -0.02,
+   -0.87
+  ],
+  "mats": "O2B2",
+  "pieces": [
+   "flood_lights_cable_a_geo 0.4x1.4x0.8 @2,0.7,0.8",
+   "flood_lights_cable_b_geo 0.4x1x0.8 @2,0.5,-0.2",
+   "flood_lights_cable_extension_geo 0x1x0 @1.6,0.5,0",
+   "flood_lights_floor_double_a_bar 0.6x0.1x0.2 @-2,0,1",
+   "flood_lights_floor_double_a_handle_01 0.3x0.2x0.1 @-2.2,0.3,1",
+   "flood_lights_floor_double_a_handle_02 0.3x0.2x0 @-1.8,0.3,1",
+   "flood_lights_floor_double_a_light_01 0.2x0.2x0.2 @-2.2,0.2,1",
+   "flood_lights_floor_double_a_light_02 0.2x0.2x0.2 @-1.8,0.2,1",
+   "flood_lights_floor_double_a_support_01 0.2x0.2x0 @-2.2,0.1,1",
+   "flood_lights_floor_double_a_support_02 0.2x0.2x0 @-1.8,0.1,1",
+   "flood_lights_floor_double_b_bar 0.6x0.1x0.2 @-1,0,1",
+   "flood_lights_floor_double_b_handle 0.1x0.3x0.2 @-1,0.2,1",
+   "flood_lights_floor_double_b_light_01 0.3x0.2x0.2 @-1.2,0.2,1",
+   "flood_lights_floor_double_b_light_02 0.3x0.2x0.2 @-0.8,0.2,1",
+   "flood_lights_floor_double_b_support_01 0.2x0.2x0 @-1.2,0.1,1",
+   "flood_lights_floor_double_b_support_02 0.2x0.2x0 @-0.8,0.1,1",
+   "flood_lights_floor_single_a_bar 0.2x0.1x0.2 @0,0,1",
+   "flood_lights_floor_single_a_handle 0.3x0.2x0.1 @0,0.3,1",
+   "flood_lights_floor_single_a_light 0.2x0.2x0.2 @0,0.2,1",
+   "flood_lights_floor_single_a_support 0.2x0.2x0.1 @0,0.1,1",
+   "flood_lights_floor_single_b_bar 0.2x0.1x0.2 @0.5,0,1",
+   "flood_lights_floor_single_b_handle 0.1x0.3x0.2 @0.5,0.2,1",
+   "flood_lights_floor_single_b_light 0.3x0.2x0.2 @0.5,0.2,1",
+   "flood_lights_floor_single_b_support 0.2x0.2x0 @0.5,0.1,1",
+   "flood_lights_floor_single_handle_c 0.4x0.3x0.2 @1,0.2,0.9",
+   "flood_lights_floor_single_light_c 0.2x0.2x0.2 @1,0.2,1",
+   "flood_lights_plug_a 0x0.1x0 @1.5,0,1",
+   "flood_lights_plug_b 0x0.1x0 @1.4,0,1",
+   "flood_lights_plug_brick. 0x0.1x0 @1.6,0.1,1",
+   "flood_lights_standing_double_a_bar 0.6x0.8x0.2 @-2,1,0",
+   "flood_lights_standing_double_a_cable 0.4x1.5x0.9 @-2,0.8,-0.4",
+   "flood_lights_standing_double_a_handle_01 0.3x0.2x0 @-2.2,1.7,0",
+   "flood_lights_standing_double_a_handle_02 0.3x0.2x0.1 @-1.8,1.7,0",
+   "flood_lights_standing_double_a_light_01 0.2x0.2x0.2 @-2.2,1.6,0",
+   "flood_lights_standing_double_a_light_02 0.2x0.2x0.2 @-1.8,1.6,0",
+   "flood_lights_standing_double_a_stand 0.7x0.9x0.8 @-2.1,0.5,0",
+   "flood_lights_standing_double_a_support_01 0.2x0.2x0 @-2.2,1.5,0",
+   "flood_lights_standing_double_a_support_02 0.2x0.2x0.1 @-1.8,1.5,0",
+   "flood_lights_standing_double_b_bar 0.6x0.8x0.2 @-1,1,0",
+   "flood_lights_standing_double_b_cable 0.5x1.5x0.8 @-1.1,0.8,-0.4",
+   "flood_lights_standing_double_b_handle 0.1x0.3x0.2 @-1,1.6,0",
+   "flood_lights_standing_double_b_light_01 0.3x0.2x0.2 @-1.2,1.6,0",
+   "flood_lights_standing_double_b_light_02 0.3x0.2x0.2 @-0.8,1.6,0",
+   "flood_lights_standing_double_b_stand 0.7x0.9x0.7 @-0.9,0.5,0",
+   "flood_lights_standing_double_b_support_01 0.2x0.2x0 @-1.2,1.5,0",
+   "flood_lights_standing_double_b_support_02 0.2x0.2x0 @-0.8,1.5,0",
+   "flood_lights_standing_double_c_bar 0.6x0.8x0.1 @0,0.9,0",
+   "flood_lights_standing_double_c_cable 0.4x1.4x0.8 @0,0.7,-0.4",
+   "flood_lights_standing_double_c_light_01 0.3x0.2x0.2 @-0.2,1.5,0",
+   "flood_lights_standing_double_c_light_02 0.3x0.2x0.2 @0.2,1.5,0",
+   "flood_lights_standing_double_c_stand 0.8x0.9x0.7 @0,0.5,-0.1",
+   "flood_lights_standing_double_c_support_01 0.2x0.2x0 @-0.2,1.4,0",
+   "flood_lights_standing_double_c_support_02 0.2x0.2x0 @0.2,1.4,0",
+   "flood_lights_standing_single_bar 0.2x0.8x0.2 @1,1,0",
+   "flood_lights_standing_single_cable 0.4x1.5x0.8 @0.9,0.8,-0.4",
+   "flood_lights_standing_single_light 0.3x0.2x0.2 @1,1.6,0",
+   "flood_lights_standing_single_stand 0.7x0.9x0.7 @1.1,0.5,0.1",
+   "flood_lights_standing_single_support 0.2x0.2x0 @1,1.5,0",
+   "flood_lights_wall_base 0.3x0.1x0.2 @2,1.5,0.1",
+   "flood_lights_wall_light 0.3x0.2x0.2 @2,1.5,0.2"
+  ]
+ },
+ "grass_bermuda_01": {
+  "size": [
+   1.69,
+   0.16,
+   0.14
+  ],
+  "min": [
+   -0.76,
+   -0.01,
+   -0.07
+  ],
+  "mats": "O2",
+  "pieces": [
+   "grass_bermuda_01_dead_a 0.1x0x0.1 @-0.6,0,0",
+   "grass_bermuda_01_dead_b 0.1x0x0.1 @-0.5,0,0",
+   "grass_bermuda_01_flattened_a 0x0x0.1 @-0.7,0,0",
+   "grass_bermuda_01_medium_a 0x0.1x0 @-0.7,0,0",
+   "grass_bermuda_01_medium_b 0.1x0.1x0 @0.7,0,0",
+   "grass_bermuda_01_medium_c 0.1x0.1x0.1 @0.1,0,0",
+   "grass_bermuda_01_medium_d 0.1x0.1x0 @0.8,0.1,0",
+   "grass_bermuda_01_medium_e 0.1x0.1x0 @0.2,0,0",
+   "grass_bermuda_01_medium_f 0x0.1x0 @0.2,0.1,0",
+   "grass_bermuda_01_seedling_a 0.1x0.2x0 @0.3,0.1,0",
+   "grass_bermuda_01_seedling_b 0.1x0.1x0 @0.5,0.1,0",
+   "grass_bermuda_01_seedling_c 0x0.1x0 @0.6,0,0",
+   "grass_bermuda_01_seedling_d 0.1x0.2x0.1 @0.6,0.1,0",
+   "grass_bermuda_01_single_a 0x0.1x0 @0.9,0.1,0",
+   "grass_bermuda_01_single_b 0x0.1x0 @0.9,0.1,0",
+   "grass_bermuda_01_small_a 0.1x0x0 @-0.4,0,0",
+   "grass_bermuda_01_small_b 0.1x0x0 @-0.2,0,0",
+   "grass_bermuda_01_small_c 0.1x0.1x0 @-0.1,0,0",
+   "grass_bermuda_01_small_d 0.1x0.1x0 @0,0,0",
+   "grass_bermuda_01_small_e 0x0.1x0 @-0.3,0,0",
+   "grass_bermuda_01_small_f 0x0.1x0 @-0.3,0,0"
+  ]
+ },
+ "grass_medium_02": {
+  "size": [
+   1.31,
+   0.41,
+   0.43
+  ],
+  "min": [
+   -0.06,
+   -0.01,
+   -0.18
+  ],
+  "mats": "B2",
+  "pieces": [
+   "grass_medium_02_a 0.1x0.2x0.1 @0,0.1,0",
+   "grass_medium_02_b 0.2x0.2x0.2 @0.2,0.1,0",
+   "grass_medium_02_c 0.3x0.2x0.2 @0.5,0.1,0",
+   "grass_medium_02_d 0.3x0.3x0.4 @0.8,0.1,0",
+   "grass_medium_02_e 0.4x0.4x0.4 @1.1,0.2,0"
+  ]
+ },
+ "hand_truck": {
+  "size": [
+   0.59,
+   1.4,
+   0.69
+  ],
+  "min": [
+   -0.3,
+   0,
+   -0.1
+  ],
+  "mats": "O2"
+ },
+ "jacaranda_tree": {
+  "size": [
+   24.36,
+   19.47,
+   19.13
+  ],
+  "min": [
+   -12.9,
+   -0.15,
+   -9.94
+  ],
+  "mats": "O2O2B2"
+ },
+ "korean_public_payphone_01": {
+  "size": [
+   0.4,
+   0.74,
+   0.3
+  ],
+  "min": [
+   -0.26,
+   0,
+   -0.1
+  ],
+  "mats": "O2"
+ },
+ "metal_jerrycan_green": {
+  "size": [
+   0.36,
+   0.5,
+   0.17
+  ],
+  "min": [
+   -0.19,
+   0,
+   -0.09
+  ],
+  "mats": "O2"
+ },
+ "metal_office_desk": {
+  "size": [
+   2,
+   0.79,
+   0.95
+  ],
+  "min": [
+   -1,
+   0,
+   -0.47
+  ],
+  "mats": "O2"
+ },
+ "metal_stool_01": {
+  "size": [
+   0.35,
+   0.88,
+   0.35
+  ],
+  "min": [
+   -0.18,
+   0,
+   -0.18
+  ],
+  "mats": "O2"
+ },
+ "metal_trash_can": {
+  "size": [
+   1.78,
+   0.91,
+   0.55
+  ],
+  "min": [
+   -0.95,
+   0,
+   -0.28
+  ],
+  "mats": "O2O2",
+  "pieces": [
+   "metal_trash_can_handle_left 0.8x0.9x0.6 @0.4,0.5,0",
+   "metal_trash_can_rust 0.8x0.9x0.5 @-0.6,0.5,0"
+  ]
+ },
+ "modular_chainlink_fence": {
+  "size": [
+   8.11,
+   2.52,
+   2.15
+  ],
+  "min": [
+   -6.04,
+   0,
+   -2.07
+  ],
+  "mats": "O2B2",
+  "pieces": [
+   "modular_chainlink_fence_door_latch 0.3x0x0.1 @1.4,1.1,0",
+   "modular_chainlink_fence_door_gate 1x1.8x0.1 @1,1,0",
+   "modular_chainlink_fence_corner_outer 1.1x2.5x1.1 @-3.5,1.3,-0.5",
+   "modular_chainlink_fence_start_01_corner_01 0.1x2.5x0.1 @2,1.3,-1",
+   "modular_chainlink_post_middle 0.1x2.5x0.1 @1,1.3,-1",
+   "modular_chainlink_fence_end_01 0.1x2.5x0.1 @0,1.3,-1",
+   "modular_chainlink_fence_end_02 0.1x2.5x0.1 @0,1.3,-2",
+   "modular_chainlink_fence_door_frame 1.9x2.5x0.1 @1,1.3,0",
+   "modular_chainlink_fence_bar_bracket_01 0.1x0x0.1 @-2,1.4,-2",
+   "modular_chainlink_fence_post_bracket_02 0.1x0x0.1 @-2,0.1,-2",
+   "modular_chainlink_fence_bar_bracket_02 0.1x0x0.1 @-2,1.2,-2",
+   "modular_chainlink_fence_post_bracket_01 0.1x0x0.1 @-2,0.3,-2",
+   "modular_chainlink_fence_double 1.9x2.4x0 @-1,1.2,0",
+   "modular_chainlink_fence 0.9x2.4x0 @-2.5,1.2,0",
+   "modular_chainlink_fence_post_bracket_03 0.1x0x0.1 @-2,0.5,-2",
+   "modular_chainlink_fence_bar_bracket_03 0.1x0x0.1 @-2,1.6,-2",
+   "modular_chainlink_fence_post 0.1x2.5x0.1 @-1,1.3,-1",
+   "modular_chainlink_fence_corner_support 1.1x0.9x0.1 @-1.5,0.6,-2",
+   "modular_chainlink_fence_corner_inner 1.1x2.5x1.1 @-5.5,1.3,-0.5",
+   "modular_chainlink_fence_start_01_corner_02 0.1x2.5x0.1 @2,1.3,-2"
+  ]
+ },
+ "modular_electricity_poles": {
+  "size": [
+   13.12,
+   7,
+   1.95
+  ],
+  "min": [
+   -7.35,
+   0,
+   -1.53
+  ],
+  "mats": "O2O2",
+  "pieces": [
+   "bolt_large 0x0x0.2 @-1,2.1,0",
+   "bolt_small 0x0x0.1 @-1,2,0.1",
+   "cap 0.2x0.3x0 @0,5,0",
+   "connection_large_01 1.2x0.5x0.9 @2.7,5,0",
+   "connection_large_02 1.2x0.5x0.5 @2.7,4.2,0.2",
+   "connection_large_offset_01 1.2x0.5x0.9 @1.1,5,0",
+   "connection_large_offset_02 1.2x0.5x0.5 @1.1,4.2,0.2",
+   "connection_single_01 0.2x0.1x0.3 @0,3.8,0.1",
+   "connection_single_02 0.2x0.1x0.3 @0,4.1,0.1",
+   "connection_single_03 0.1x0.1x0.1 @0,3.4,0.1",
+   "connection_small_01 0.7x0.5x0.9 @4,5,0",
+   "connection_small_02 0.7x0.5x0.5 @4,4.2,0.2",
+   "fastener 1.4x3.1x0 @-0.8,1.6,0",
+   "fastener_bolt 0x0x0 @-1,1.9,0.1",
+   "fastener_connection 0.2x0x0.2 @0,3.1,0",
+   "fastener_loop 0x0.1x0 @-1.5,0,0",
+   "fastener_nut 0x0x0 @-1,1.9,-0.1",
+   "fuse_01 0.4x0.4x0.3 @-1,4.1,0.2",
+   "fuse_02 0.9x0.5x0.3 @-1,4.9,0.2",
+   "insulator_01 0.1x0.2x0.3 @1.4,1.8,0.3",
+   "insulator_02 0.1x0.3x0.3 @1.1,1.8,0.3",
+   "insulator_03 0.1x0.3x0.3 @0.7,1.8,0.3",
+   "insulator_cable_01 0x0.2x0.5 @1.5,1.8,-0.2",
+   "insulator_cable_02 0.1x0.3x0.5 @1.1,1.7,-0.2",
+   "insulator_cable_03 0.1x0.3x0.5 @0.7,1.8,-0.2",
+   "insulators_large 1x0.3x0.3 @2.7,1.8,0.3",
+   "insulators_small 0.5x0.3x0.3 @4,1.8,0.3",
+   "nail 0x0x0 @-1,2.2,0.1",
+   "nail_bent 0x0x0 @-1,2.3,0.1",
+   "nut 0x0x0 @-1,2.1,-0.2",
+   "pole 0.1x6x0.1 @5.2,3,0",
+   "pole_large 0.1x7x0.1 @5.7,3.5,0",
+   "pole_small 0.1x5x0.1 @4.7,2.5,0",
+   "ring_large 0.2x0x0.2 @-1,1.7,0",
+   "ring_small 0.1x0x0.2 @-1,1.8,0",
+   "support_large_01 1.2x0.4x0.3 @2.7,3.2,0",
+   "support_large_02 1.2x0.4x0.2 @2.7,2.4,0.1",
+   "support_large_offset_01 1.2x0.4x0.3 @1.1,3.2,0",
+   "support_large_offset_02 1.2x0.4x0.2 @1.1,2.4,0",
+   "support_small_01 0.7x0.4x0.3 @4,3.2,0",
+   "support_small_02 0.7x0.4x0.2 @4,2.4,0",
+   "transformer_01 0.5x0.6x0.3 @-1.2,3,0",
+   "transformer_02 0.2x0.3x0.2 @-1,3.7,0",
+   "preset_03_bolt_small_01 0.1x0x0 @-6.4,1.6,0",
+   "preset_03_bolt_small_02 0.1x0x0 @-6.4,2,0",
+   "preset_03_bolt_small_03 0.1x0x0 @-6.4,2.5,0",
+   "preset_03_bolt_small_04 0.1x0x0 @-6.4,2.9,0",
+   "preset_03_bolt_small_05 0.1x0x0 @-6.4,3.2,0",
+   "preset_03_bolt_small_06 0.1x0x0 @-6.4,3.4,0",
+   "preset_03_cap 0.2x0.3x0 @-6.5,6,0",
+   "preset_03_connection_large_offset_01 1.2x0.5x0.9 @-6.8,5.6,0",
+   "preset_03_connection_single_01 0.2x0.1x0.3 @-6.5,3.8,0.1",
+   "preset_03_connection_small_01_02 0.7x0.5x0.9 @-6.5,4.5,0",
+   "preset_03_fuse_01 0.4x0.4x0.3 @-6.5,4.4,-0.2",
+   "preset_03_nail_bent 0x0x0 @-6.5,1.1,0.1",
+   "preset_03_pole 0.1x6x0.1 @-6.5,3,0",
+   "preset_03_ring_large_01 0.2x0x0.2 @-6.5,0,0",
+   "preset_03_ring_large_02 0.2x0x0.2 @-6.5,5.2,0",
+   "preset_03_ring_small_01 0.1x0x0.2 @-6.5,1.7,0",
+   "preset_03_ring_small_02 0.1x0x0.2 @-6.5,1.8,0",
+   "preset_03_ring_small_03 0.1x0x0.2 @-6.5,3.6,0",
+   "preset_03_ring_small_04 0.1x0x0.2 @-6.5,4.7,0",
+   "preset_03_transformer_01 0.5x0.6x0.3 @-6.3,3.9,0",
+   "preset_02_cap 0.2x0.3x0 @-4.5,6,0",
+   "preset_02_connection_large_01 1.2x0.5x0.9 @-4.5,5.6,0",
+   "preset_02_connection_single_01 0.2x0.1x0.3 @-4.5,3.8,0.1",
+   "preset_02_connection_single_01_02 0.2x0.1x0.3 @-4.5,3.9,-0.1",
+   "preset_02_connection_small_01 0.7x0.5x0.9 @-4.5,4.5,0",
+   "preset_02_pole 0.1x6x0.1 @-4.5,3,0",
+   "preset_02_ring_large 0.2x0x0.2 @-4.5,0,0",
+   "preset_02_ring_large_02 0.2x0x0.2 @-4.5,5.2,0",
+   "preset_02_ring_small_01 0.1x0x0.2 @-4.5,1.7,0",
+   "preset_02_ring_small_02 0.1x0x0.2 @-4.5,1.8,0",
+   "preset_02_ring_small_03 0.1x0x0.2 @-4.5,3.7,0",
+   "preset_02_ring_small_04 0.1x0x0.2 @-4.5,4.2,0",
+   "preset_02_ring_small_05 0.1x0x0.2 @-4.5,4.7,0",
+   "preset_01_bolt_small_01 0.1x0x0 @-2.4,1.6,0",
+   "preset_01_bolt_small_02 0.1x0x0 @-2.4,2,0",
+   "preset_01_bolt_small_03 0.1x0x0 @-2.4,2.5,0",
+   "preset_01_bolt_small_04 0.1x0x0 @-2.4,2.9,0",
+   "preset_01_bolt_small_05 0.1x0x0 @-2.4,3.2,0",
+   "preset_01_bolt_small_06 0.1x0x0 @-2.4,3.5,0",
+   "preset_01_bolt_small_07 0.1x0x0 @-2.4,3.9,0",
+   "preset_01_bolt_small_08 0.1x0x0 @-2.4,4.2,0",
+   "preset_01_bolt_small_09 0.1x0x0 @-2.4,4.8,0",
+   "preset_01_cap 0.2x0.3x0 @-2.5,6,0",
+   "preset_01_connection_large_02 1.2x0.5x0.5 @-2.5,5.6,0.2",
+   "preset_01_connection_single_01 0.2x0.1x0.3 @-2.5,3.8,0.1",
+   "preset_01_connection_small_02 0.7x0.5x0.5 @-2.5,4.5,0.2",
+   "preset_01_fastener 0x3.1x1.4 @-2.5,1.6,-0.8",
+   "preset_01_fastener_connection 0.2x0x0.2 @-2.5,3.1,0",
+   "preset_01_fastener_loop 0x0.1x0 @-2.5,0,-1.5",
+   "preset_01_fuse_01 0.4x0.4x0.3 @-2.5,4.4,0.2",
+   "preset_01_fuse_02 0.9x0.5x0.3 @-2.5,5.5,0.2",
+   "preset_01_nail_bent 0x0x0 @-2.5,1.1,0.1",
+   "preset_01_pole 0.1x6x0.1 @-2.5,3,0",
+   "preset_01_ring_large 0.2x0x0.2 @-2.5,0,0",
+   "preset_01_ring_small 0.1x0x0.2 @-2.5,1.8,0",
+   "preset_01_ring_small_01 0.1x0x0.2 @-2.5,1.7,0",
+   "preset_01_ring_small_02 0.1x0x0.2 @-2.5,3.6,0",
+   "preset_01_ring_small_03 0.1x0x0.2 @-2.5,4.7,0",
+   "preset_01_transformer_01 0.5x0.6x0.3 @-2.7,3.9,0",
+   "preset_01_transformer_02 0.2x0.3x0.2 @-2.5,5.1,0"
+  ]
+ },
+ "modular_industrial_pipes_01": {
+  "size": [
+   1.4,
+   1.95,
+   0.31
+  ],
+  "min": [
+   -0.7,
+   -1,
+   -0.13
+  ],
+  "mats": "O2O2",
+  "pieces": [
+   "modular_industrial_pipes_01_pipe01 0.2x0.9x0.2 @0.4,-0.5,0",
+   "modular_industrial_pipes_01_pipe02 0.2x2x0.2 @-0.6,0,0",
+   "modular_industrial_pipes_01_pipe03 0.6x1.3x0.2 @-0.2,-0.3,0",
+   "modular_industrial_pipes_01_pipe05 0.6x0.4x0.2 @0.4,0.7,0",
+   "modular_industrial_pipes_01_pipe06 0.3x0.4x0.2 @0.5,0.2,0",
+   "modular_industrial_pipes_01_pipe07 0.4x0.4x0.2 @0,0.1,0",
+   "modular_industrial_pipes_01_pipe08 0.3x0.4x0.3 @-0.3,-0.7,0",
+   "modular_industrial_pipes_01_pipe04 0.4x0.4x0.2 @-0.2,0.7,0"
+  ]
+ },
+ "nettle_plant": {
+  "size": [
+   1.08,
+   0.22,
+   0.09
+  ],
+  "min": [
+   -0.05,
+   -0.01,
+   -0.05
+  ],
+  "mats": "M2"
+ },
+ "old_military_compressor": {
+  "size": [
+   0.55,
+   1.18,
+   1.66
+  ],
+  "min": [
+   -0.7,
+   0,
+   -5.04
+  ],
+  "mats": "O2B2"
+ },
+ "old_military_crate": {
+  "size": [
+   1.82,
+   0.3,
+   0.98
+  ],
+  "min": [
+   -0.91,
+   0,
+   -0.67
+  ],
+  "mats": "O2"
+ },
+ "old_tyre": {
+  "size": [
+   0.6,
+   0.6,
+   0.17
+  ],
+  "min": [
+   -0.3,
+   -0.3,
+   -0.08
+  ],
+  "mats": "O2"
+ },
+ "overhead_crane": {
+  "size": [
+   12.49,
+   5.12,
+   4
+  ],
+  "min": [
+   -6.25,
+   -3.9,
+   -0.96
+  ],
+  "mats": "O2O2",
+  "pieces": [
+   "overhead_crane_rails 12.5x4.4x4 @0,-1,1",
+   "overhead_crane_winch 12.2x5.1x2.1 @0,-1.3,0.5"
+  ]
+ },
+ "pachira_aquatica_01": {
+  "size": [
+   6.87,
+   1.9,
+   1
+  ],
+  "min": [
+   -2.31,
+   -0.02,
+   -0.59
+  ],
+  "mats": "O2O2",
+  "pieces": [
+   "pachira_aquatica_01_bark_a 6.5x1.6x0.6 @1.1,0.8,-0.1",
+   "pachira_aquatica_01_leaves_a 6.9x1.7x1 @1.1,1,-0.1"
+  ]
+ },
+ "periwinkle_plant": {
+  "size": [
+   1.24,
+   0.41,
+   0.32
+  ],
+  "min": [
+   -0.56,
+   0,
+   -0.19
+  ],
+  "mats": "B2"
+ },
+ "plastic_crate_02": {
+  "size": [
+   0.51,
+   0.25,
+   0.41
+  ],
+  "min": [
+   -0.25,
+   0,
+   -0.2
+  ],
+  "mats": "B1"
+ },
+ "portable_generator": {
+  "size": [
+   0.82,
+   0.58,
+   0.56
+  ],
+  "min": [
+   -0.41,
+   0,
+   -0.28
+  ],
+  "mats": "O2B2"
+ },
+ "power_box_01": {
+  "size": [
+   0.46,
+   0.5,
+   0.4
+  ],
+  "min": [
+   -0.29,
+   -0.25,
+   -0.05
+  ],
+  "mats": "O2"
+ },
+ "propane_tank": {
+  "size": [
+   0.34,
+   0.55,
+   0.34
+  ],
+  "min": [
+   -0.17,
+   0,
+   -0.17
+  ],
+  "mats": "O1"
+ },
+ "quiver_tree_02": {
+  "size": [
+   0.87,
+   1.47,
+   0.88
+  ],
+  "min": [
+   -0.48,
+   -0.05,
+   -0.43
+  ],
+  "mats": "O2"
+ },
+ "rock_07": {
+  "size": [
+   0.17,
+   0.14,
+   0.32
+  ],
+  "min": [
+   -0.09,
+   0,
+   -0.18
+  ],
+  "mats": "O2"
+ },
+ "rock_moss_set_01": {
+  "size": [
+   8,
+   1.77,
+   6.94
+  ],
+  "min": [
+   -3.91,
+   -0.66,
+   -3.82
+  ],
+  "mats": "O2",
+  "pieces": [
+   "rock_moss_set_01_rock01 2.2x1.5x3.4 @-2.8,0.1,-2.1",
+   "rock_moss_set_01_rock02 2.6x1.3x3.2 @0.1,0.2,-2.1",
+   "rock_moss_set_01_rock03 2.1x1.1x2.1 @3,0.1,-2.1",
+   "rock_moss_set_01_rock04 2.1x1.8x2 @-2.6,0.2,1.7",
+   "rock_moss_set_01_rock05 1.8x1.2x3 @0.2,0,1.6",
+   "rock_moss_set_01_rock06 2.1x1.3x2.8 @2.7,0.1,1.5"
+  ]
+ },
+ "rollershutter_door": {
+  "size": [
+   3.08,
+   2.4,
+   0.3
+  ],
+  "min": [
+   -0.54,
+   0,
+   0
+  ],
+  "mats": "O2O2",
+  "pieces": [
+   "rollershutter_door 1.1x2.4x0.3 @0,1.2,0.1",
+   "rollershutter_door_graffiti 1.1x2.4x0.3 @2,1.2,0.1"
+  ]
+ },
+ "security_camera_01": {
+  "size": [
+   0.17,
+   0.29,
+   0.55
+  ],
+  "min": [
+   -0.08,
+   -0.02,
+   -0.3
+  ],
+  "mats": "O2B2"
+ },
+ "shrub_02": {
+  "size": [
+   6.05,
+   1.7,
+   2.29
+  ],
+  "min": [
+   -2.09,
+   -0.03,
+   -1.13
+  ],
+  "mats": "M2"
+ },
+ "shrub_03": {
+  "size": [
+   1.37,
+   0.4,
+   0.15
+  ],
+  "min": [
+   -0.07,
+   0,
+   -0.07
+  ],
+  "mats": "M2"
+ },
+ "shrub_04": {
+  "size": [
+   0.58,
+   0.22,
+   0.15
+  ],
+  "min": [
+   -0.02,
+   -0.01,
+   -0.08
+  ],
+  "mats": "M2"
+ },
+ "shrub_sorrel_01": {
+  "size": [
+   0.35,
+   0.06,
+   0.15
+  ],
+  "min": [
+   -0.19,
+   0,
+   -0.12
+  ],
+  "mats": "M2"
+ },
+ "steel_frame_shelves_01": {
+  "size": [
+   10.97,
+   21.41,
+   5.02
+  ],
+  "min": [
+   -5.49,
+   -0.01,
+   -2.51
+  ],
+  "mats": "O2"
+ },
+ "street_lamp_01": {
+  "size": [
+   0.7,
+   3.87,
+   0.39
+  ],
+  "min": [
+   -0.35,
+   0,
+   -0.19
+  ],
+  "mats": "O2B2"
+ },
+ "street_lamp_02": {
+  "size": [
+   0.39,
+   1.67,
+   0.81
+  ],
+  "min": [
+   -0.19,
+   -0.39,
+   0
+  ],
+  "mats": "O2B2"
+ },
+ "television_02": {
+  "size": [
+   0.4,
+   0.41,
+   0.35
+  ],
+  "min": [
+   -0.2,
+   0,
+   -0.23
+  ],
+  "mats": "O2"
+ },
+ "tool_cart": {
+  "size": [
+   1.27,
+   0.96,
+   0.75
+  ],
+  "min": [
+   -0.66,
+   0,
+   -0.38
+  ],
+  "mats": "O2"
+ },
+ "trashbag": {
+  "size": [
+   0.53,
+   0.57,
+   0.46
+  ],
+  "min": [
+   -0.26,
+   0,
+   -0.24
+  ],
+  "mats": "O2"
+ },
+ "tree_stump_01": {
+  "size": [
+   1.43,
+   0.57,
+   1.59
+  ],
+  "min": [
+   -0.78,
+   -0.19,
+   -0.76
+  ],
+  "mats": "O2"
+ },
+ "utility_box_01": {
+  "size": [
+   0.52,
+   1.12,
+   0.43
+  ],
+  "min": [
+   -0.26,
+   0,
+   -0.21
+  ],
+  "mats": "O2"
+ },
+ "utility_box_02": {
+  "size": [
+   0.92,
+   1.12,
+   0.43
+  ],
+  "min": [
+   -0.46,
+   0,
+   -0.21
+  ],
+  "mats": "O2"
+ },
+ "vintage_radio_transceiver": {
+  "size": [
+   0.57,
+   0.43,
+   0.41
+  ],
+  "min": [
+   -0.33,
+   0,
+   -0.14
+  ],
+  "mats": "O2O2",
+  "pieces": [
+   "vintage_radio_transceiver 0.3x0.1x0.3 @0,0.1,0",
+   "vintage_radio_transceiver_cable 0.6x0.4x0.4 @0,0.2,0.1"
+  ]
+ },
+ "vintage_spacecraft_instrument": {
+  "size": [
+   0.41,
+   0.27,
+   0.2
+  ],
+  "min": [
+   -0.2,
+   -0.13,
+   -0.09
+  ],
+  "mats": "O2B2"
+ },
+ "water_manhole_cover": {
+  "size": [
+   0.69,
+   0.07,
+   0.69
+  ],
+  "min": [
+   -0.35,
+   -0.03,
+   -0.35
+  ],
+  "mats": "O2"
+ },
+ "weed_plant_02": {
+  "size": [
+   2.13,
+   0.07,
+   0.29
+  ],
+  "min": [
+   -0.09,
+   -0.01,
+   -0.11
+  ],
+  "mats": "M2",
+  "pieces": [
+   "weed_plant_02_a_LOD0 2.1x0.1x0.3 @1,0,0",
+   "weed_plant_02_c_LOD0 0.1x0.1x0.1 @1,0,0"
+  ]
+ },
+ "wild_rooibos_bush": {
+  "size": [
+   2.28,
+   0.54,
+   0.84
+  ],
+  "min": [
+   -0.33,
+   0,
+   -0.54
+  ],
+  "mats": "B2O2"
+ },
+ "wooden_ladder": {
+  "size": [
+   0.96,
+   1.33,
+   0.5
+  ],
+  "min": [
+   -0.48,
+   0,
+   -0.25
+  ],
+  "mats": "O2"
+ },
+ "wooden_military_crate": {
+  "size": [
+   1.24,
+   0.46,
+   0.52
+  ],
+  "min": [
+   -0.62,
+   0,
+   -0.26
+  ],
+  "mats": "O2"
+ },
+ "worn_metal_rack": {
+  "size": [
+   0.92,
+   1.9,
+   0.6
+  ],
+  "min": [
+   -0.46,
+   0,
+   -0.3
+  ],
+  "mats": "O2"
+ }
+}
