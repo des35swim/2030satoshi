@@ -6,14 +6,16 @@ export class Input {
     addEventListener('keydown', (e) => {
       if (e.repeat) return; const k = e.key.toLowerCase(); this.keys.add(k);
       if (this.onAny) this.onAny();
-      if ((k === 'e' || k === 'enter' || k === ' ') && this.onAction) { this.onAction(); if (k === ' ') e.preventDefault(); }
+      if ((k === 'e' || k === 'enter' || k === ' ') && this.onAction) { this.onAction(); if (k === ' ' && !document.body.classList.contains('modal')) e.preventDefault(); }
       if (k === 'escape' && this.onBack) this.onBack();
     });
     addEventListener('keyup', (e) => this.keys.delete(e.key.toLowerCase()));
-    addEventListener('blur', () => this.keys.clear());
     const stick = document.getElementById('stick'), nub = document.getElementById('nub'), zone = document.getElementById('stickzone');
     let id = null, ox = 0, oy = 0;
-    const end = () => { id = null; this.move.x = this.move.y = 0; stick.classList.remove('on'); };
+    const end = () => { id = null; this.move.x = this.move.y = 0; this.run = false; stick.classList.remove('on'); };
+    const clearAll = () => { this.keys.clear(); end(); };
+    addEventListener('blur', clearAll);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearAll(); });
     zone.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse') return;
       this.touch = true; document.body.classList.add('touch'); if (this.onAny) this.onAny();

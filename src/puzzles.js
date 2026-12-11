@@ -21,11 +21,16 @@ function pow(body, t, onSolved, sfx) {
   const q = (id) => body.querySelector('#' + id);
   hold(q('pm'), (v) => { holding = v; });
   const key = (e) => { if (e.key === ' ' || e.key.toLowerCase() === 'e') { holding = e.type === 'keydown'; q('pm').classList.toggle('hot', holding); e.preventDefault(); } };
-  addEventListener('keydown', key); addEventListener('keyup', key);
+  const onBlur = () => { holding = false; q('pm').classList.remove('hot'); };
+  addEventListener('keydown', key); addEventListener('keyup', key); addEventListener('blur', onBlur);
   const fmt = (hash, bits) => { const s = toHex(hash), n = Math.floor(bits / 4); return `<span class="z">${s.slice(0, n)}</span>${s.slice(n)}`; };
   const win = (hash) => {
-    found = true; q('pm').disabled = true; if (sfx) sfx('solve');
-    q('ph').innerHTML = fmt(hash, leadingZeroBits(hash));
+    found = true; holding = false; const z = leadingZeroBits(hash); if (z > best) best = z;
+    q('pm').disabled = true; q('pm').classList.remove('hot'); q('pm').textContent = 'BLOCK FOUND';
+    q('pn').textContent = nonce - 1; q('ph').innerHTML = fmt(hash, z);
+    q('pbm').style.width = '100%'; q('pbt').textContent = `${cfg.bits} / ${cfg.bits} bits`;
+    q('phm').style.width = heat * 100 + '%'; q('phw').classList.remove('over'); q('pr').textContent = '0 H/s';
+    if (sfx) sfx('solve');
     body.appendChild(h(`<p class="ok">Block found at nonce ${nonce - 1}, after ${nonce.toLocaleString('en-US')} real hashes. The real network does exactly this, against a far harder target.</p>`));
     takeButton(body, 'TAKE THE SHARE', onSolved);
   };
@@ -51,7 +56,7 @@ function pow(body, t, onSolved, sfx) {
         q('pm').textContent = cool > 0 ? 'COOLING…' : 'HOLD TO HASH';
       }
     },
-    stop() { removeEventListener('keydown', key); removeEventListener('keyup', key); },
+    stop() { removeEventListener('keydown', key); removeEventListener('keyup', key); removeEventListener('blur', onBlur); },
     auto() { while (!found) { last = hashHeader(header, nonce++); if (leadingZeroBits(last) >= cfg.bits) win(last); } },
   };
 }
@@ -143,7 +148,7 @@ export { modn, invn } from './btc.js';
 export function merkleUp(leaves) {
   const pair = (a, b) => { const c = new Uint8Array(64); c.set(a); c.set(b, 32); return sha256d(c); };
   const lv = [leaves];
-  while (lv[lv.length - 1].length > 1) { const p = lv[lv.length - 1], n = []; for (let i = 0; i < p.length; i += 2) n.push(pair(p[i], p[i + 1])); lv.push(n); }
+  while (lv[lv.length - 1].length > 1) { const p = lv[lv.length - 1], n = []; for (let i = 0; i < p.length; i += 2) n.push(pair(p[i], p[i + 1] ?? p[i])); lv.push(n); }
   return lv; // lv[0] = one fingerprint per payment ... lv[top] = [root]
 }
 export const merkleTree = (list) => merkleUp(list.map((s) => sha256d(ascii(s))));
