@@ -8,11 +8,20 @@ const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt
 export class UI {
   constructor() {
     this.modal = null; this.onClose = null; this.marks = [];
+    this.$hN = $('hN'); this.$mN = $('mN'); this.$slots = $('slots');
+    this.$objT = $('objT'); this.$objS = $('objS');
+    this.$prompt = $('prompt'); this.$act = $('act'); this.$marks = $('marks');
+    this._promptKbd = document.createElement('kbd'); this._promptKbd.textContent = 'E';
+    this._promptTxt = document.createTextNode('');
+    this.$prompt.append(this._promptKbd, this._promptTxt);
+    this._lastH = -1; this._lastM = -1; this._lastOwners = [];
+    this._lastObjT = ''; this._lastObjS = '';
+    this._promptLabel = null; this._promptVis = false; this._px = NaN; this._py = NaN;
     $('gname').innerHTML = esc(GAME_TITLE).replace(/(\d+)/, '<span>$1</span>');
     $('gtag').textContent = GAME_TAGLINE;
     $('gfoot').textContent = `v${VERSION} · first playable district · The year 2030 here is fiction. The maths in every terminal is real.`;
     $('need').textContent = `any ${THRESHOLD} of ${TOTAL} shares rebuild the key`;
-    const slots = $('slots'); for (let i = 0; i < TOTAL; i++) slots.appendChild(document.createElement('i'));
+    const slots = this.$slots; for (let i = 0; i < TOTAL; i++) slots.appendChild(document.createElement('i'));
     $('pclose').addEventListener('click', () => this.closePanel(true));
     $('dialog').addEventListener('pointerdown', (e) => { e.preventDefault(); this.advance(); });
   }
@@ -24,31 +33,70 @@ export class UI {
   title(show) { $('title').classList.toggle('hide', !show); document.body.classList.toggle('title', show); }
 
   board(humans, machines, owners) {
-    $('hN').textContent = humans; $('mN').textContent = machines;
-    const s = $('slots').children; owners.forEach((o, i) => { s[i].className = o === 1 ? 'you' : o === 2 ? 'them' : o === 3 ? 'work' : ''; });
+    if (humans !== this._lastH) { this._lastH = humans; this.$hN.textContent = humans; }
+    if (machines !== this._lastM) { this._lastM = machines; this.$mN.textContent = machines; }
+    const s = this.$slots.children;
+    for (let i = 0; i < owners.length; i++) {
+      const o = owners[i];
+      if (o !== this._lastOwners[i]) {
+        this._lastOwners[i] = o;
+        s[i].className = o === 1 ? 'you' : o === 2 ? 'them' : o === 3 ? 'work' : '';
+      }
+    }
   }
-  objective(t, s) { $('objT').textContent = t; $('objS').textContent = s || ''; }
+  objective(t, s) {
+    const sub = s || '';
+    if (t !== this._lastObjT) { this._lastObjT = t; this.$objT.textContent = t; }
+    if (sub !== this._lastObjS) { this._lastObjS = sub; this.$objS.textContent = sub; }
+  }
   feed(text, cls = '') {
     const f = $('feed'), d = document.createElement('div'); d.textContent = text; d.className = cls; f.prepend(d);
     while (f.children.length > 4) f.lastChild.remove();
     setTimeout(() => d.classList.add('old'), 9000); setTimeout(() => d.remove(), 9800);
   }
   prompt(text, pos) {
-    const p = $('prompt');
-    if (!text || this.modal) { p.classList.add('hide'); $('act').classList.remove('live'); return; }
-    p.innerHTML = `<kbd>E</kbd>${esc(text)}`; p.classList.remove('hide'); p.style.left = Math.round(pos.x) + 'px'; p.style.top = Math.round(pos.y) + 'px';
-    $('act').classList.add('live'); $('act').textContent = text.split(' ')[0].toUpperCase();
-  }
-  // floating labels: [{ x, y, text, cls }] and progress bars [{ x, y, p }]
-  overlay(labels) {
-    const host = $('marks'); let i = 0;
-    for (const l of labels) {
-      let el = this.marks[i]; if (!el) { el = document.createElement('div'); host.appendChild(el); this.marks[i] = el; }
-      el.className = l.bar !== undefined ? 'bar' : (l.cls || 'tag');
-      if (l.bar !== undefined) { if (!el.firstChild || el.firstChild.tagName !== 'I') el.innerHTML = '<i></i>'; el.firstChild.style.width = Math.round(l.bar * 100) + '%'; } else if (el.textContent !== l.text) el.textContent = l.text;
-      el.style.left = Math.round(l.x) + 'px'; el.style.top = Math.round(l.y) + 'px'; el.style.display = this.modal === 'panel' ? 'none' : 'block'; i++;
+    const p = this.$prompt, act = this.$act;
+    if (!text || this.modal) {
+      if (this._promptVis) { p.classList.add('hide'); act.classList.remove('live'); this._promptVis = false; }
+      return;
     }
-    for (; i < this.marks.length; i++) this.marks[i].style.display = 'none';
+    if (!this._promptVis) { p.classList.remove('hide'); act.classList.add('live'); this._promptVis = true; }
+    if (text !== this._promptLabel) {
+      this._promptLabel = text;
+      this._promptTxt.nodeValue = text;
+      act.textContent = text.split(' ')[0].toUpperCase();
+    }
+    const rx = Math.round(pos.x), ry = Math.round(pos.y);
+    if (rx !== this._px) { this._px = rx; p.style.left = rx + 'px'; }
+    if (ry !== this._py) { this._py = ry; p.style.top = ry + 'px'; }
+  }
+  // floating labels: [{ x, y, text, cls }] and progress bars [{ x, y, bar }]
+  overlay(labels) {
+    const host = this.$marks, hideAll = this.modal === 'panel'; let i = 0;
+    for (const l of labels) {
+      let el = this.marks[i];
+      if (!el) { el = document.createElement('div'); host.appendChild(el); this.marks[i] = el; }
+      const cls = l.bar !== undefined ? 'bar' : (l.cls || 'tag');
+      if (el._cls !== cls) { el._cls = cls; el.className = cls; }
+      if (l.bar !== undefined) {
+        if (!el._barEl) { el.textContent = ''; el._text = null; el._barEl = document.createElement('i'); el.appendChild(el._barEl); }
+        const pct = Math.round(l.bar * 100);
+        if (el._pct !== pct) { el._pct = pct; el._barEl.style.width = pct + '%'; }
+      } else {
+        if (el._barEl) { el._barEl = null; el._pct = -1; }
+        if (el._text !== l.text) { el._text = l.text; el.textContent = l.text; }
+      }
+      const rx = Math.round(l.x), ry = Math.round(l.y);
+      if (el._x !== rx) { el._x = rx; el.style.left = rx + 'px'; }
+      if (el._y !== ry) { el._y = ry; el.style.top = ry + 'px'; }
+      const vis = !hideAll;
+      if (el._vis !== vis) { el._vis = vis; el.style.display = vis ? 'block' : 'none'; }
+      i++;
+    }
+    for (; i < this.marks.length; i++) {
+      const el = this.marks[i];
+      if (el._vis !== false) { el._vis = false; el.style.display = 'none'; }
+    }
   }
 
   // ---- dialogue ----
