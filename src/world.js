@@ -40,7 +40,7 @@ export function buildWorld(scene, A, opts = {}) {
 
   const texCache = {};
   function mat(slug, tile, extra = {}) {
-    const key = slug + '|' + tile;
+    const key = `${slug}|${tile}|${extra.color ?? '#ffffff'}|${extra.rough ?? 0.92}|${extra.normal !== false ? 1 : 0}`;
     if (!texCache[key]) {
       const t = A.ground(slug, 1 / tile, 1 / tile, extra.normal !== false);
       texCache[key] = new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, roughness: extra.rough ?? 0.92, metalness: 0, color: extra.color ?? '#ffffff' });

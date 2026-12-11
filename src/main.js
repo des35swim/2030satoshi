@@ -83,8 +83,8 @@ function newRound() {
   G.humanShares = []; G.machineShares = []; G.vaultRunner = null; G.phished = false; G.lastClaim = 0; G.used = new Set();
   for (const t of W.terminals) { t.owner = null; t.worker = null; t.progress = 0; }
   W.vault.open = 0; W.vault.progress = 0; W.vault.opening = false; W.vault.door.position.y = 0;
-  if (rivals) for (const r of rivals.list) scene.remove(r.a.g);
-  rivals = G.rivals = new Rivals(G);
+  if (rivals) rivals.reset();
+  else rivals = G.rivals = new Rivals(G);
   board();
 }
 function board() {

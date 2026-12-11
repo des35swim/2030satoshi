@@ -13,6 +13,13 @@ export class Rivals {
       a.play('idle');
     });
   }
+  reset() {
+    for (const r of this.list) {
+      r.a.g.position.set(r.start.x, 0, r.start.z);
+      r.state = 'wait'; r.timer = r.delay; r.path = []; r.target = null; r.goal = null; r.work = 0; r.need = 0;
+      r.a.play('idle', 0);
+    }
+  }
   free(t, me) { return !t.owner && !this.list.some((r) => r !== me && r.target === t); }
   choose(r) {
     const p = r.a.g.position; let best = null, bs = 1e9;
