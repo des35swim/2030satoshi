@@ -1,7 +1,7 @@
 // Sound made on the spot with the Web Audio API: a low room tone, wind, and short blips.
 // It starts on the first tap or key press (browsers require that).
 export class Sound {
-  constructor() { this.ctx = null; this.on = false; }
+  constructor() { this.ctx = null; this.on = false; this._lastHum = -1; }
   unlock() {
     if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
@@ -19,7 +19,11 @@ export class Sound {
     for (const hz of [50, 100.6, 151]) { const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = hz; const og = c.createGain(); og.gain.value = hz < 60 ? 0.5 : 0.18; o.connect(og); og.connect(this.hum); o.start(); }
     this.noise = buf;
   }
-  setHum(v) { if (this.hum) this.hum.gain.setTargetAtTime(v * 0.16, this.ctx.currentTime, 0.4); }
+  setHum(v) {
+    if (!this.hum || Math.abs(v - this._lastHum) < 0.005) return;
+    this._lastHum = v;
+    this.hum.gain.setTargetAtTime(v * 0.16, this.ctx.currentTime, 0.4);
+  }
   tone(freq, dur, type = 'square', vol = 0.12, slide = 0) {
     if (!this.ctx) return; const c = this.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain();
     o.type = type; o.frequency.setValueAtTime(freq, t); if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, freq + slide), t + dur);

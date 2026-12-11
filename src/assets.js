@@ -20,6 +20,15 @@ kn_grass kn_grass_large kn_grass_leafs kn_grass_leafsLarge kn_crops_wheatStageA 
 kn_plant_flatShort kn_flower_yellowA kn_flower_purpleA kn_mushroom_tanGroup`.split(/\s+/);
 export const CHAR_MODELS = ['char_hunter', 'char_contact', 'agent_robot'];
 
+// 16 models in STATIC_MODELS are kept for sheet.html / modding but not placed in District 1.
+const UNUSED_YARD_MODELS = new Set([
+  'modular_electricity_poles', 'quiver_tree_02', 'flood_lights', 'periwinkle_plant',
+  'wild_rooibos_bush', 'shrub_04', 'nettle_plant', 'shrub_03', 'dandelion_01',
+  'street_lamp_02', 'weed_plant_02', 'grass_medium_02', 'rock_07', 'shrub_sorrel_01',
+  'grass_bermuda_01', 'dish_large',
+]);
+export const YARD_MODELS = STATIC_MODELS.filter((n) => !UNUSED_YARD_MODELS.has(n));
+
 export class Assets {
   constructor() { this.gltf = {}; this.cache = {}; this.loader = new GLTFLoader(); this.tex = {}; this.texLoader = new THREE.TextureLoader(); }
 
@@ -108,9 +117,23 @@ export class Assets {
   // tiling photo texture set (Poly Haven): { map, normalMap }
   ground(slug, repeatX, repeatY, withNormal = true) {
     const load = (file, srgb) => {
-      const t = this.texLoader.load(`assets/textures/${slug}/${file}.jpg`);
-      t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeatX, repeatY);
+      const baseKey = `${slug}/${file}`;
+      let base = this.tex[baseKey];
+      if (!base) {
+        base = this.texLoader.load(`assets/textures/${slug}/${file}.jpg`);
+        base.wrapS = base.wrapT = THREE.RepeatWrapping;
+        if (srgb) base.colorSpace = THREE.SRGBColorSpace;
+        this.tex[baseKey] = base;
+      }
+      const repKey = `${baseKey}|${repeatX}|${repeatY}`;
+      if (this.tex[repKey]) return this.tex[repKey];
+      // First consumer uses base directly; subsequent differing repeats clone the wrapper (sharing Texture.source)
+      const t = base.userData.claimed ? base.clone() : base;
+      base.userData.claimed = true;
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(repeatX, repeatY);
       if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+      this.tex[repKey] = t;
       return t;
     };
     return { map: load('diff', true), normalMap: withNormal ? load('nor', false) : null };

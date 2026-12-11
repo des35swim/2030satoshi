@@ -19,19 +19,41 @@ function oklab([r, g, b]) {
 // 3D lookup table: every screen colour -> the nearest palette colour (measured in Oklab).
 function buildLut(palette, N = 32) {
   const pal = palette.map(hex);
-  const lab = pal.map(oklab);
+  const K = pal.length;
+  const labL = new Float32Array(K), labA = new Float32Array(K), labB = new Float32Array(K);
+  const palR = new Uint8Array(K), palG = new Uint8Array(K), palB = new Uint8Array(K);
+  for (let k = 0; k < K; k++) {
+    const c = oklab(pal[k]);
+    labL[k] = c[0]; labA[k] = c[1]; labB[k] = c[2];
+    palR[k] = Math.round(pal[k][0] * 255); palG[k] = Math.round(pal[k][1] * 255); palB[k] = Math.round(pal[k][2] * 255);
+  }
+  const lin = new Float32Array(N);
+  for (let i = 0; i < N; i++) lin[i] = toLin((i + 0.5) / N);
   const data = new Uint8Array(N * N * N * 4);
   let i = 0;
-  for (let b = 0; b < N; b++) for (let g = 0; g < N; g++) for (let r = 0; r < N; r++) {
-    const c = oklab([(r + 0.5) / N, (g + 0.5) / N, (b + 0.5) / N]);
-    let best = 0, bd = 1e9;
-    for (let k = 0; k < lab.length; k++) {
-      const dl = (c[0] - lab[k][0]) * 1.0, da = c[1] - lab[k][1], db = c[2] - lab[k][2];
-      const d = dl * dl + da * da * 1.6 + db * db * 1.6;
-      if (d < bd) { bd = d; best = k; }
+  for (let b = 0; b < N; b++) {
+    const lb = lin[b];
+    const bL = 0.0514459929 * lb, bM = 0.1073969566 * lb, bS = 0.6299787005 * lb;
+    for (let g = 0; g < N; g++) {
+      const lg = lin[g];
+      const gL = 0.5363325363 * lg + bL, gM = 0.6806995451 * lg + bM, gS = 0.2817188376 * lg + bS;
+      for (let r = 0; r < N; r++) {
+        const lr = lin[r];
+        const l = Math.cbrt(0.4122214708 * lr + gL);
+        const m = Math.cbrt(0.2119034982 * lr + gM);
+        const s = Math.cbrt(0.0883024619 * lr + gS);
+        const cL = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
+        const cA = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+        const cB = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+        let best = 0, bd = 1e9;
+        for (let k = 0; k < K; k++) {
+          const dl = cL - labL[k], da = cA - labA[k], db = cB - labB[k];
+          const d = dl * dl + (da * da + db * db) * 1.6;
+          if (d < bd) { bd = d; best = k; }
+        }
+        data[i++] = palR[best]; data[i++] = palG[best]; data[i++] = palB[best]; data[i++] = 255;
+      }
     }
-    data[i++] = Math.round(pal[best][0] * 255); data[i++] = Math.round(pal[best][1] * 255);
-    data[i++] = Math.round(pal[best][2] * 255); data[i++] = 255;
   }
   const t = new THREE.Data3DTexture(data, N, N, N);
   t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType;
@@ -90,6 +112,8 @@ export class PixelRenderer {
     this.right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)).normalize();
     this.up = new THREE.Vector3().crossVectors(this.back, this.right).normalize();
     this.rt = null;
+    this.ox = 0; this.oy = 0;
+    this._proj = new THREE.Vector3();
     this.post = new THREE.RawShaderMaterial({
       glslVersion: THREE.GLSL3, vertexShader: POST_VERT, fragmentShader: POST_FRAG, depthTest: false, depthWrite: false,
       uniforms: {
@@ -142,7 +166,8 @@ export class PixelRenderer {
     this.camera.lookAt(p.x - this.back.x, p.y - this.back.y, p.z - this.back.z);
     this.camera.updateMatrixWorld();
     // slide the canvas by the leftover fraction so motion stays smooth
-    this.canvas.style.transform = `translate3d(${(-(1 + fx) * this.k).toFixed(2)}px, ${(-(1 - fy) * this.k).toFixed(2)}px, 0)`;
+    this.ox = -(1 + fx) * this.k; this.oy = -(1 - fy) * this.k;
+    this.canvas.style.transform = `translate3d(${this.ox.toFixed(2)}px, ${this.oy.toFixed(2)}px, 0)`;
     const r = this.renderer;
     r.setRenderTarget(this.rt); r.render(scene, this.camera);
     this.stats = { calls: r.info.render.calls, tris: r.info.render.triangles };
@@ -154,10 +179,8 @@ export class PixelRenderer {
 
   // screen position (CSS pixels) of a world point, for labels and prompts
   project(v, out = { x: 0, y: 0 }) {
-    const t = v.clone().project(this.camera);
-    const m = this.canvas.style.transform.match(/translate3d\(([-\d.]+)px, ([-\d.]+)px/);
-    const ox = m ? parseFloat(m[1]) : 0, oy = m ? parseFloat(m[2]) : 0;
-    out.x = (t.x * 0.5 + 0.5) * this.w * this.k + ox; out.y = (-t.y * 0.5 + 0.5) * this.h * this.k + oy;
+    const t = this._proj.copy(v).project(this.camera);
+    out.x = (t.x * 0.5 + 0.5) * this.w * this.k + this.ox; out.y = (-t.y * 0.5 + 0.5) * this.h * this.k + this.oy;
     return out;
   }
 }

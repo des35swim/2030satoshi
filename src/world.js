@@ -213,7 +213,7 @@ export function buildWorld(scene, A, opts = {}) {
   for (const rx of [35.28, 36.72]) { const r = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.16, 120), railMat); r.position.set(rx, 0.2, 0); r.castShadow = r.receiveShadow = true; scene.add(r); }
   const ties = new THREE.InstancedMesh(new THREE.BoxGeometry(2.5, 0.14, 0.24), tieMat, 170);
   for (let i = 0; i < 170; i++) { M.compose(P.set(36 + (R() - 0.5) * 0.06, 0.09, -60 + i * 0.7), Q.setFromAxisAngle(UP, (R() - 0.5) * 0.05), S.set(1, 1, 1)); ties.setMatrixAt(i, M); }
-  ties.receiveShadow = true; ties.castShadow = true; scene.add(ties);
+  ties.receiveShadow = true; ties.castShadow = false; scene.add(ties);
   put('overhead_crane', 32.0, 6.5, { s: 1.0 }); solidBox(26.0, 4.7, 26.6, 8.3); solidBox(37.6, 4.7, 38.2, 8.3);
   container(36.0, -14.0, false, 'rusty_corrugated_iron'); // a box car body left on the rails
   put('covered_car', 30.2, 16.6, { rot: 18, solid: true });
@@ -321,8 +321,11 @@ export function buildWorld(scene, A, opts = {}) {
   }
   W.keepClear = saveClear;
 
-  // on phones the small plants do not cast shadows: nobody sees them at this size and it halves their cost
-  W.stats = B.build(scene, { noShadow: opts.lite ? /^(kn_|fern|shrub|pachira|weed|rock|dry_branches|modular_chainlink)/ : null });
+  // Skip sub-pixel shadows on small ground clutter everywhere; phones drop larger plants/fences too
+  const noShadow = opts.lite
+    ? /^(kn_|fern|shrub|pachira|weed|rock|dry_branches|modular_chainlink)/
+    : /^(kn_grass|kn_crops|kn_flower|kn_mushroom|kn_plant_flatShort|dry_branches)/;
+  W.stats = B.build(scene, { noShadow });
   W.screens = screens;
   return W;
 }
@@ -358,7 +361,15 @@ export function resolve(W, p, r) {
 export class NavGrid {
   constructor(W, cell = 0.5, half = 48) {
     this.cell = cell; this.half = half; this.n = Math.round((half * 2) / cell);
-    this.blocked = new Uint8Array(this.n * this.n);
+    const total = this.n * this.n;
+    this.blocked = new Uint8Array(total);
+    this._g = new Float32Array(total);
+    this._from = new Int32Array(total);
+    this._seen = new Uint32Array(total);
+    this._closed = new Uint32Array(total);
+    this._gen = 0;
+    this._hf = new Float32Array(total * 2);
+    this._hk = new Int32Array(total * 2);
     for (let j = 0; j < this.n; j++) for (let i = 0; i < this.n; i++) {
       const x = -half + (i + 0.5) * cell, z = -half + (j + 0.5) * cell;
       this.blocked[j * this.n + i] = (Math.abs(x) > BOUNDS || z < -46 || z > BOUNDS || collides(W, x, z, 0.42)) ? 1 : 0;
@@ -377,22 +388,49 @@ export class NavGrid {
   path(x0, z0, x1, z1) {
     const n = this.n; let [si, sj] = this.nearestFree(...this.idx(x0, z0)); let [ti, tj] = this.nearestFree(...this.idx(x1, z1));
     const start = sj * n + si, goal = tj * n + ti;
-    const g = new Float32Array(n * n).fill(1e9), from = new Int32Array(n * n).fill(-1), closed = new Uint8Array(n * n);
-    const heap = []; const push = (k, f) => { heap.push([f, k]); let c = heap.length - 1; while (c > 0) { const p = (c - 1) >> 1; if (heap[p][0] <= heap[c][0]) break; [heap[p], heap[c]] = [heap[c], heap[p]]; c = p; } };
-    const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { heap[0] = last; let c = 0; for (;;) { let l = c * 2 + 1, r = l + 1, m = c; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === c) break; [heap[m], heap[c]] = [heap[c], heap[m]]; c = m; } } return top; };
+    if (++this._gen === 0) { this._seen.fill(0); this._closed.fill(0); this._gen = 1; }
+    const gen = this._gen, g = this._g, from = this._from, seen = this._seen, closed = this._closed;
+    let hf = this._hf, hk = this._hk, hLen = 0;
+    const push = (k, f) => {
+      if (hLen === hf.length) {
+        const nf = new Float32Array(hf.length * 2), nk = new Int32Array(hk.length * 2);
+        nf.set(hf); nk.set(hk); hf = this._hf = nf; hk = this._hk = nk;
+      }
+      let c = hLen++; hf[c] = f; hk[c] = k;
+      while (c > 0) {
+        const p = (c - 1) >> 1;
+        if (hf[p] <= hf[c]) break;
+        const tf = hf[p], tk = hk[p]; hf[p] = hf[c]; hk[p] = hk[c]; hf[c] = tf; hk[c] = tk; c = p;
+      }
+    };
+    const pop = () => {
+      const top = hk[0]; hLen--;
+      if (hLen > 0) {
+        hf[0] = hf[hLen]; hk[0] = hk[hLen]; let c = 0;
+        for (;;) {
+          const l = c * 2 + 1, r = l + 1; let m = c;
+          if (l < hLen && hf[l] < hf[m]) m = l;
+          if (r < hLen && hf[r] < hf[m]) m = r;
+          if (m === c) break;
+          const tf = hf[m], tk = hk[m]; hf[m] = hf[c]; hk[m] = hk[c]; hf[c] = tf; hk[c] = tk; c = m;
+        }
+      }
+      return top;
+    };
     const h = (k) => { const i = k % n, j = (k / n) | 0; const dx = Math.abs(i - ti), dz = Math.abs(j - tj); return Math.max(dx, dz) + 0.414 * Math.min(dx, dz); };
-    g[start] = 0; push(start, h(start)); let guard = 0;
-    while (heap.length && guard++ < 60000) {
-      const [, k] = pop(); if (closed[k]) continue; closed[k] = 1; if (k === goal) break;
+    seen[start] = gen; g[start] = 0; from[start] = -1; push(start, h(start)); let guard = 0;
+    while (hLen > 0 && guard++ < 60000) {
+      const k = pop(); if (closed[k] === gen) continue; closed[k] = gen; if (k === goal) break;
       const i = k % n, j = (k / n) | 0;
       for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
         if (!di && !dj) continue; const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= n || b >= n) continue;
-        const q = b * n + a; if (this.blocked[q] || closed[q]) continue;
+        const q = b * n + a; if (this.blocked[q] || closed[q] === gen) continue;
         if (di && dj && (this.blocked[j * n + a] || this.blocked[b * n + i])) continue;
-        const ng = g[k] + (di && dj ? 1.414 : 1); if (ng < g[q]) { g[q] = ng; from[q] = k; push(q, ng + h(q)); }
+        const ng = g[k] + (di && dj ? 1.414 : 1);
+        if (seen[q] !== gen || ng < g[q]) { seen[q] = gen; g[q] = ng; from[q] = k; push(q, ng + h(q)); }
       }
     }
-    if (from[goal] < 0 && goal !== start) return [{ x: x1, z: z1 }];
+    if (seen[goal] !== gen && goal !== start) return [{ x: x1, z: z1 }];
     const out = []; let k = goal; while (k >= 0 && k !== start) { out.push({ x: -this.half + ((k % n) + 0.5) * this.cell, z: -this.half + (((k / n) | 0) + 0.5) * this.cell }); k = from[k]; }
     out.reverse();
     const thin = out.filter((_, i) => i % 3 === 2 || i === out.length - 1); thin.push({ x: x1, z: z1 });

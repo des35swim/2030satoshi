@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { VERSION } from './config.js';
 import { PixelRenderer } from './pixel.js';
-import { Assets, STATIC_MODELS, CHAR_MODELS } from './assets.js';
+import { Assets, YARD_MODELS, CHAR_MODELS } from './assets.js';
 import { buildWorld, resolve, NavGrid, BOUNDS } from './world.js';
 import { Input } from './input.js';
 import { UI, drawScreen } from './ui.js';
@@ -62,11 +62,12 @@ const camTarget = new THREE.Vector3(), tmp = new THREE.Vector3(), tmp2 = new THR
 const ground = new THREE.Vector3(-px.back.x, 0, -px.back.z).normalize(); // "up the screen" along the ground
 
 async function boot() {
-  await Promise.all([A.load([...STATIC_MODELS, ...CHAR_MODELS].map((n) => (phone && n === 'jacaranda_tree' ? 'jacaranda_tree_lite' : n)), (p) => ui.loading(p)), document.fonts.ready]);
+  await Promise.all([A.load([...YARD_MODELS, ...CHAR_MODELS].map((n) => (phone && n === 'jacaranda_tree' ? 'jacaranda_tree_lite' : n)), (p) => ui.loading(p)), document.fonts.ready]);
   W = G.W = buildWorld(scene, A, { density: phone ? 0.5 : 1, lite: phone });
   G.nav = new NavGrid(W);
   player = G.player = G.makeActor('char_hunter', { height: 1.62 }); player.g.position.set(W.spawn.x, 0, W.spawn.z); player.play('idle'); player.face(1, -1);
   june = G.makeActor('char_contact', { height: 1.72 }); june.g.position.set(W.contact.x, 0, W.contact.z); june.play('idle'); june.face(Math.sin(W.contact.rot * Math.PI / 180), Math.cos(W.contact.rot * Math.PI / 180));
+  W.contact.head = new THREE.Vector3(W.contact.x, 2.0, W.contact.z);
   W.circles.push({ x: W.contact.x, z: W.contact.z, r: 0.35 });
   newRound();
   for (const t of W.terminals) drawScreen(t, 0);
@@ -165,7 +166,7 @@ function findNearest() {
   const test = (type, ref, x, z, head, label, r = 1.55) => { const d = Math.hypot(x - p.x, z - p.z); if (d < Math.min(bd, r)) { bd = d; best = { type, ref, head, label }; } };
   for (const t of W.terminals) if (!t.owner) test('terminal', t, t.use.x, t.use.z, t.head, 'Use terminal');
   for (const b of W.boards) test('board', b, b.use.x, b.use.z, b.head, 'Read board');
-  test('june', june, W.contact.x, W.contact.z, tmp2.set(W.contact.x, 2.0, W.contact.z).clone(), 'Talk', 1.7);
+  test('june', june, W.contact.x, W.contact.z, W.contact.head, 'Talk', 1.7);
   if (!W.vault.opening) test('vault', W.vault, W.vault.use.x, W.vault.use.z, W.vault.head, G.humanShares.length >= THRESHOLD ? 'Rebuild key' : 'Inspect lock', 2.4);
   return best;
 }
@@ -182,34 +183,50 @@ function updatePlayer(dt) {
   } else player.play('idle', 0.2, 1);
 }
 
+let lightOrder = null;
 function updateLights() {
-  const c = camTarget; const list = W.lights.map((s) => ({ s, d: Math.hypot(s.x - c.x, s.z - c.z) })).sort((a, b) => a.d - b.d).slice(0, POOL);
-  pool.forEach((slot, i) => {
-    const e = list[i]; if (!e) { slot.l.intensity = 0; return; }
+  const c = camTarget;
+  if (!lightOrder) lightOrder = W.lights.map((s) => ({ s, d: 0 }));
+  for (let i = 0; i < lightOrder.length; i++) {
+    const e = lightOrder[i]; e.d = Math.hypot(e.s.x - c.x, e.s.z - c.z);
+  }
+  lightOrder.sort((a, b) => a.d - b.d);
+  for (let i = 0; i < POOL; i++) {
+    const slot = pool[i], e = lightOrder[i]; if (!e) { slot.l.intensity = 0; continue; }
     const s = e.s; slot.l.position.set(s.x, s.y, s.z);
     const col = s.t ? (s.t.owner === 2 ? '#ff5a44' : s.t.owner === 1 ? '#2fc272' : s.t.worker ? '#f4a63c' : '#57ffa3') : s.color;
     slot.l.color.set(col); slot.l.intensity = s.power * THREE.MathUtils.clamp(1.6 - e.d / 15, 0, 1) * (s.t && s.t.owner === 1 ? 0.4 : 1);
-  });
+  }
 }
 
 const labels = [];
+const projPt = { x: 0, y: 0 };
+const goalBuf = [];
 function updateOverlay() {
+  if (G.state !== 'play') { if (labels.length) { labels.length = 0; ui.overlay(labels); } return; }
   labels.length = 0; const w = innerWidth, h = innerHeight; const p = player.g.position;
-  const on = (v, m = 0) => { const s = px.project(v); return s.x > m && s.x < w - m && s.y > m && s.y < h - m ? s : null; };
+  const on = (v, m = 0) => { const s = px.project(v, projPt); return s.x > m && s.x < w - m && s.y > m && s.y < h - m ? s : null; };
   for (const t of W.terminals) if (t.worker && !t.owner) { const s = on(t.head); if (s) labels.push({ x: s.x, y: s.y, bar: t.progress }); }
   for (const r of rivals.list) { const s = on(tmp.copy(r.a.g.position).setY(2.0)); if (s) labels.push({ x: s.x, y: s.y, text: r.name, cls: 'tag' }); }
   const sj = on(tmp.set(W.contact.x, 2.05, W.contact.z)); if (sj && !nearest) labels.push({ x: sj.x, y: sj.y, text: 'JUNE', cls: 'tag' });
   if (W.vault.progress > 0 && !W.vault.opening) { const s = on(W.vault.head); if (s) labels.push({ x: s.x, y: s.y, bar: W.vault.progress }); }
   // edge markers: the three nearest terminals that still hold a share (or the vault once you can open it)
-  const goals = G.humanShares.length >= THRESHOLD ? [{ head: W.vault.head, x: W.vault.x, z: W.vault.z, cls: 'mk vault', name: 'VAULT' }]
-    : W.terminals.filter((t) => !t.owner).map((t) => ({ head: t.head, x: t.x, z: t.z, cls: t.worker ? 'mk them' : 'mk', name: '' })).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z)).slice(0, 3);
-  for (const g of goals) {
-    const s = px.project(g.head); const m = 26, top = 78;
+  goalBuf.length = 0;
+  if (G.humanShares.length >= THRESHOLD) {
+    goalBuf.push({ head: W.vault.head, x: W.vault.x, z: W.vault.z, cls: 'mk vault', name: 'VAULT', d: 0 });
+  } else {
+    for (const t of W.terminals) if (!t.owner) goalBuf.push({ head: t.head, x: t.x, z: t.z, cls: t.worker ? 'mk them' : 'mk', name: '', d: Math.hypot(t.x - p.x, t.z - p.z) });
+    goalBuf.sort((a, b) => a.d - b.d);
+    if (goalBuf.length > 3) goalBuf.length = 3;
+  }
+  for (let i = 0; i < goalBuf.length; i++) {
+    const g = goalBuf[i];
+    const s = px.project(g.head, projPt); const m = 26, top = 78;
     if (s.x > m && s.x < w - m && s.y > top && s.y < h - m) continue;
     const cx = w / 2, cy = h / 2; let dx = s.x - cx, dy = s.y - cy; const k = Math.min((cx - m) / Math.abs(dx || 1), ((dy < 0 ? cy - top : cy - m)) / Math.abs(dy || 1));
     labels.push({ x: cx + dx * k, y: cy + dy * k, text: `${g.name ? g.name + ' ' : ''}${Math.round(Math.hypot(g.x - p.x, g.z - p.z))}m`, cls: g.cls });
   }
-  ui.overlay(G.state === 'play' ? labels : []);
+  ui.overlay(labels);
 }
 
 let lastT = performance.now();
@@ -222,7 +239,7 @@ function loop(now) {
     if (puzzle) puzzle.p.update(dt);
     if (G.phishOn && !G.phished && G.state === 'play' && G.humanShares.length >= 2 && G.humanShares.length < THRESHOLD && !ui.busy && G.time - G.lastClaim > 7) phish();
     nearest = G.state === 'play' && !ui.busy ? findNearest() : null;
-    if (nearest) { const s = px.project(nearest.head); ui.prompt(nearest.label, s); } else ui.prompt(null);
+    if (nearest) { const s = px.project(nearest.head, projPt); ui.prompt(nearest.label, s); } else ui.prompt(null);
     const v = W.vault; if (v.opening && v.open < 1) { v.open = Math.min(1, v.open + dt / 2.4); v.door.position.y = v.open * 3.7; }
   }
   // animation
@@ -233,7 +250,7 @@ function loop(now) {
   else { tmp.copy(player.g.position); tmp.y = 1.0; tmp.x = THREE.MathUtils.clamp(tmp.x, -BOUNDS + 2, BOUNDS - 2); camTarget.lerp(tmp, 1 - Math.exp(-dt * 6)); }
   px.target.copy(camTarget); aimSun(camTarget);
   poolT -= dt; if (poolT <= 0) { poolT = 0.2; updateLights(); board(); }
-  screenT -= dt; if (screenT <= 0) { screenT = 0.5; for (const t of W.terminals) if (Math.hypot(t.x - camTarget.x, t.z - camTarget.z) < 34) drawScreen(t, G.time); }
+  screenT -= dt; if (screenT <= 0) { screenT = 0.5; for (const t of W.terminals) if (!t.owner && Math.hypot(t.x - camTarget.x, t.z - camTarget.z) < 34) drawScreen(t, G.time); }
   sound.setHum(Math.max(0, 1 - Math.hypot(camTarget.x - 15, camTarget.z + 17) / 22));
   px.render(scene, G.time);
   updateOverlay();
